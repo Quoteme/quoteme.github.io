@@ -28,24 +28,24 @@
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../../posts/qcoded/thumbnail.gif" class="lightbox" data-gallery="dimensions" title="2d: Jump ’n runner"><img src="https://happel.ai/posts/qcoded/thumbnail.gif" class="img-fluid figure-img" alt="2d: Jump ’n runner"></a></p>
-<figcaption>2d: <a href="../../posts/qcoded/">Jump ’n runner</a></figcaption>
+<p><a href="../../posts/qcoded/thumbnail.gif" class="lightbox" data-gallery="dimensions" title="2d: Jump ’n runner (2013)"><img src="https://happel.ai/posts/qcoded/thumbnail.gif" class="img-fluid figure-img" alt="2d: Jump ’n runner (2013)"></a></p>
+<figcaption>2d: <a href="../../posts/qcoded/">Jump ’n runner (2013)</a></figcaption>
 </figure>
 </div>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="./assets/webglcs.png" class="lightbox" data-gallery="dimensions" title="3d: WebGLCS"><img src="https://happel.ai/posts/topos-of-trees/assets/webglcs.png" class="img-fluid figure-img" alt="3d: WebGLCS"></a></p>
-<figcaption>3d: <a href="../../posts/webglcs/">WebGLCS</a></figcaption>
+<p><a href="./assets/webglcs.png" class="lightbox" data-gallery="dimensions" title="3d: WebGLCS (2017)"><img src="https://happel.ai/posts/topos-of-trees/assets/webglcs.png" class="img-fluid figure-img" alt="3d: WebGLCS (2017)"></a></p>
+<figcaption>3d: <a href="../../posts/webglcs/">WebGLCS (2017)</a></figcaption>
 </figure>
 </div>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="./assets/dimensioncrusher.gif" class="lightbox" data-gallery="dimensions" title="4d: dimensioncrusher"><img src="https://happel.ai/posts/topos-of-trees/assets/dimensioncrusher.gif" class="img-fluid figure-img" alt="4d: dimensioncrusher"></a></p>
-<figcaption>4d: <a href="https://github.com/Quoteme/dimensioncrusher">dimensioncrusher</a></figcaption>
+<p><a href="./assets/dimensioncrusher.gif" class="lightbox" data-gallery="dimensions" title="4d: dimensioncrusher (2019)"><img src="https://happel.ai/posts/topos-of-trees/assets/dimensioncrusher.gif" class="img-fluid figure-img" alt="4d: dimensioncrusher (2019)"></a></p>
+<figcaption>4d: <a href="https://github.com/Quoteme/dimensioncrusher">dimensioncrusher (2019)</a></figcaption>
 </figure>
 </div>
 </div>
@@ -77,7 +77,7 @@
 <h2 class="anchored" data-anchor-id="the-topos-of-trees">The topos of trees</h2>
 <p>Well, this led me to research the topic of the topos of trees, as that seemed like an especially easy topic to get started with topos theory and to apply its internal intuitionistic logic.</p>
 <p>You can read my second bachelor thesis here:</p>
-<iframe src="https://quoteme.github.io/bachelor2/ba.pdf" style="width:100%; height:600px; border:none;" title="Second bachelor thesis: The Topos of Trees (PDF)" height="600">
+<iframe src="../../bachelor2/ba.pdf" style="width:100%; height:600px; border:none;" title="Second bachelor thesis: The Topos of Trees (PDF)" height="600">
 </iframe>
 <p><a href="https://quoteme.github.io/bachelor2">The Topos of Trees (PDF)</a></p>
 <p>If you are wondering what I did in my first bachelor thesis about algebraic geometry and cryptography, you can read about it <a href="../../posts/bachelorarbeit/">here</a>. And my masters thesis on <img src="https://latex.codecogs.com/png.latex?%5Cell%5E2">-invariants is <a href="../../posts/masterarbeit/">here</a>.</p>
