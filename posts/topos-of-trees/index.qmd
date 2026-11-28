@@ -23,11 +23,11 @@ My progression was that I started with 2d games like
 [dimensioncrusher](https://github.com/Quoteme/dimensioncrusher).
 
 ::: {layout-ncol=3}
-![2d: [Jump 'n runner](/posts/qcoded/)](/posts/qcoded/thumbnail.gif){.lightbox group="dimensions"}
+![2d: [Jump 'n runner (2013)](/posts/qcoded/)](/posts/qcoded/thumbnail.gif){.lightbox group="dimensions"}
 
-![3d: [WebGLCS](/posts/webglcs/)](./assets/webglcs.png){.lightbox group="dimensions"}
+![3d: [WebGLCS (2017)](/posts/webglcs/)](./assets/webglcs.png){.lightbox group="dimensions"}
 
-![4d: [dimensioncrusher](https://github.com/Quoteme/dimensioncrusher)](./assets/dimensioncrusher.gif){.lightbox group="dimensions"}
+![4d: [dimensioncrusher (2019)](https://github.com/Quoteme/dimensioncrusher)](./assets/dimensioncrusher.gif){.lightbox group="dimensions"}
 :::
 
 Richard Southwell started this video series about synthetic differential
