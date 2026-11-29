@@ -100,3 +100,50 @@ This thesis has not been reviewed yet.
 If you are wondering what I did in my first bachelor thesis about algebraic
 geometry and cryptography, you can read about it [here](/posts/bachelorarbeit/).
 And my masters thesis on $\ell^2$-invariants is [here](/posts/masterarbeit/).
+
+## Unexpected applications
+
+It turns out that this "simple" topos of trees has some really great application
+in high security environments! It naturally encodes through its semantics the
+idea of _productive computations_, that is, recursive function calls that are
+guaranteed to _terminate_ and which at every computation step are guaranteed to
+actually _produce_ some value.
+
+This is especially important when working with coinductive data types, such as
+streams. In the topos of trees we have on the type level the tools to lazily
+evaluate such an infinite stream. Remember that we traditionally have the
+type equation $\texttt{Str}(A) \cong A \times \texttt{Str}(A)$, which in turn
+yields the isomorphism $\texttt{Str}(A) \cong A^\mathbb{N}$ (depending on how
+this first type equation is solved). However, in languages such as Haskell, we
+can lazily evaluate such an infinite stream by considering `take n xs` for
+$\text{xs}\in \texttt{Str}(A)$ and $n\mathbb{N}$ successively growing integers.
+This is however encoded natively inside the guarded stream datatype (which we
+also denote by 
+$\texttt{Str}(A) \cong A \times \mathord{\blacktriangleright} \texttt{Str}(A)$),
+by recursing successively through the later endofunctor.
+
+### Some really unexpected further applicaions
+
+It turns out, and in my bachelors thesis I only say very few words about this
+really interesting fact, that indeed we can use this topos of trees and its
+types to model temporal properties, such has those found in languages like the 
+[B Method](https://prob.hhu.de/), which I have also developed an 
+[LSP](https://github.com/Quoteme/b-language-server/), 
+[Neovim extension](https://github.com/quoteme/b.nvim) and 
+[VSCode extension](https://github.com/quoteme/b.vscode) for.
+
+The principle idea is that we can use the tree functor 
+$F: \mathcal{S} \to \mathcal{G}$ from the topos of trees to the topos of graphs,
+which I have defined in my thesis (and which indeed factors through the topos of
+level graphs $\mathcal{G}/L$). We consider morphisms $x: m \to X$ for
+$m\in\text{Sub}(\Omega)$ so truth values, i.e. making $x$ a generalized element
+of $X$ on the site of the truth value $m$. These are then given by paths in the
+tree $F(X)$ which are required to decrease in level for each step. The maximum
+depth is then given by $m$ under the isomorphism $\mathbb{N} \cup \{\infty\}
+\cong \text{Sub}(\Omega)$. These paths represent the possible trajectories a
+system $X$ can take. At each level $n$, the next step down the tree is then given by
+an event that applies to $x|_n$, and we have as such $r^X_n(x|_{n+1}) = x|_n$.
+
+Maybe I will continue this some day, but my goal would be to some day place the
+B method on a more type theoretical footing by considering the topos of trees as
+a model for it. For now, this is all I have time to write...
