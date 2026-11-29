@@ -44,11 +44,11 @@ videos about:
 <iframe src="https://www.youtube.com/embed/o-yBDYgUqZQ?controls=1&rel=0&start=2601" title="Richard Southwell: Topos Theory" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-This also prompted me to ask Prof. Dr. Schröer at the end of Algebraic
+This also prompted me to ask some professor at the end of Algebraic
 Geometry I if we could do some topos theory, which he however declined, as he
 deemed this topic too complex to teach in an algebraic geometry lecture course.
 This sparked my interest even further, and naturally, after I learned that
-Prof. Dr. Arndt at HHU published some work on interpretations of dependent
+some professor published some work on interpretations of dependent
 product ($\Pi$) and dependent sum ($\Sigma$) types using model categories, which
 was something that I needed for my masters thesis, I was hooked, since he is
 also especially knowledgeable in topos theory.
@@ -83,6 +83,10 @@ like an especially easy topic to get started with topos theory and to apply its
 internal intuitionistic logic.
 
 You can read my second bachelor thesis here:
+
+::: {.callout-important}
+This thesis has not been reviewed yet.
+:::
 
 <iframe
   src="../../bachelor2/ba.pdf"
