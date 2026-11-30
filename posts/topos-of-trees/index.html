@@ -515,9 +515,19 @@ window.Quarto = {
 <iframe src="https://www.youtube.com/embed/o-yBDYgUqZQ?controls=1&amp;rel=0&amp;start=2601" title="Richard Southwell: Topos Theory" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;html,body{height:100%;margin:0}body{display:flex;align-items:center;justify-content:center;background:#15181c;color:#d5d8dc;font:15px/1.4 system-ui,sans-serif;text-align:center;padding:1em;box-sizing:border-box}a.play{display:inline-block;padding:.6em 1.1em;margin-bottom:.8em;background:#c00;color:#fff;border-radius:6px;text-decoration:none;font-weight:600}a.play:hover{background:#e00}p{margin:0;font-size:12px;max-width:34em;opacity:.8}p a{color:#9cc3ea}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div&gt;&lt;a class=&quot;play&quot; href=&quot;https://www.youtube-nocookie.com/embed/o-yBDYgUqZQ?controls=1&amp;amp;rel=0&amp;amp;start=2601&amp;amp;autoplay=1&quot;&gt;&amp;#9654; Load video from YouTube&lt;/a&gt;&lt;p&gt;Clicking loads the video from YouTube (Google). Your IP address is then transmitted to Google. &lt;a href=&quot;/datenschutz.html&quot; target=&quot;_top&quot;&gt;Privacy policy&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;">
 </iframe>
 </div>
-<p>This also prompted me to ask some professor at the end of Algebraic Geometry I if we could do some topos theory, which he however declined, as he deemed this topic too complex to teach in an algebraic geometry lecture course. This sparked my interest even further, and naturally, after I learned that some professor published some work on interpretations of dependent product (<span class="math inline">\(\Pi\)</span>) and dependent sum (<span class="math inline">\(\Sigma\)</span>) types using model categories, which was something that I needed for my masters thesis, I was hooked, since he is also especially knowledgeable in topos theory.</p>
-<section id="dependent-typing-in-category-theory" class="level2">
-<h2 class="anchored" data-anchor-id="dependent-typing-in-category-theory">Dependent typing in category theory</h2>
+<p>This also prompted me to ask some professor (name currently redacted) at the end of Algebraic Geometry I if we could do some topos theory, which he however declined, as he deemed this topic too complex to teach in an algebraic geometry lecture course. This sparked my interest even further, and naturally, after I learned that another professor (name currently redacted) published some work on interpretations of dependent product (<span class="math inline">\(\Pi\)</span>) and dependent sum (<span class="math inline">\(\Sigma\)</span>) types using model categories, which was something that I needed for my masters thesis, I was hooked, since he is also especially knowledgeable in topos theory.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Dependent typing in category theory
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p>My biggest grief in category theory so far was that it lacked the proper notation for “dependent typing”. Consider the Fuglede-Kadison determinant, which I used in my masters thesis:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -530,7 +540,9 @@ window.Quarto = {
 \]</span> for <span class="math inline">\(V, W\)</span> some finitely generated <span class="math inline">\(\mathcal{R}(G)\)</span>-modules. Instead, we would rather write this as a dependent function <span class="math display">\[
 \det^{\mathrm{FK}}_{\mathcal{R}(G)} : \prod_{V, W \,:\, {}_{\mathcal{R}(G)}\mathtt{HilbMod}^{\mathrm{fg}}} \big(\mathrm{Hom}(V, W) \to \mathbb{R}_{\geq 0}\big),
 \]</span> so that we do not explicitly need to fix <span class="math inline">\(V\)</span> and <span class="math inline">\(W\)</span>. I still have not solved this problem, but I am still working on it (I heard for example that <a href="https://ncatlab.org/nlab/show/categories+with+families">categories with families</a> might be one possible approach to that?).</p>
-</section>
+</div>
+</div>
+</div>
 <section id="the-topos-of-trees" class="level2">
 <h2 class="anchored" data-anchor-id="the-topos-of-trees">The topos of trees</h2>
 <p>Well, this led me to research the topic of the topos of trees, as that seemed like an especially easy topic to get started with topos theory and to apply its internal intuitionistic logic.</p>
