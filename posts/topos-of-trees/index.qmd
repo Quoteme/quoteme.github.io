@@ -91,15 +91,15 @@ This thesis has not been reviewed yet!
 Until this is done, please wait for me to publish it.
 :::
 
-<iframe
-  <!-- lol, if you really want to see it, you found the draft link here :) src="../../bachelor2/ba.pdf" -->
-  src=""
-  style="width:100%; height:600px; border:none;"
-  title="Second bachelor thesis: The Topos of Trees (PDF)"
-  height="600"
-></iframe>
-
-[The Topos of Trees (PDF)](https://quoteme.github.io/bachelor2)
+<!-- <iframe -->
+<!--   <!-- lol, if you really want to see it, you found the draft link here :) src="../../bachelor2/ba.pdf" --> -->
+<!--   src="" -->
+<!--   style="width:100%; height:600px; border:none;" -->
+<!--   title="Second bachelor thesis: The Topos of Trees (PDF)" -->
+<!--   height="600" -->
+<!-- ></iframe> -->
+<!---->
+<!-- [The Topos of Trees (PDF)](https://quoteme.github.io/bachelor2) -->
 
 If you are wondering what I did in my first bachelor thesis about algebraic
 geometry and cryptography, you can read about it [here](/posts/bachelorarbeit/).
