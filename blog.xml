@@ -87,11 +87,10 @@ Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This thesis has not been reviewed yet.</p>
+<p>This thesis has not been reviewed yet! Until this is done, please wait for me to publish it.</p>
 </div>
 </div>
-<iframe src="../../bachelor2/ba.pdf" style="width:100%; height:600px; border:none;" title="Second bachelor thesis: The Topos of Trees (PDF)" height="600">
-</iframe>
+<p>&lt;iframe <!-- lol, if you really want to see it, you found the draft link here :) src="../../bachelor2/ba.pdf" --> src=“” style=“width:100%; height:600px; border:none;” title=“Second bachelor thesis: The Topos of Trees (PDF)” height=“600” &gt;</p>
 <p><a href="https://quoteme.github.io/bachelor2">The Topos of Trees (PDF)</a></p>
 <p>If you are wondering what I did in my first bachelor thesis about algebraic geometry and cryptography, you can read about it <a href="../../posts/bachelorarbeit/">here</a>. And my masters thesis on <img src="https://latex.codecogs.com/png.latex?%5Cell%5E2">-invariants is <a href="../../posts/masterarbeit/">here</a>.</p>
 </section>
@@ -104,6 +103,8 @@ Important
 <p>It turns out, and in my bachelors thesis I only say very few words about this really interesting fact, that indeed we can use this topos of trees and its types to model temporal properties, such has those found in languages like the <a href="https://prob.hhu.de/">B Method</a>, which I have also developed an <a href="https://github.com/Quoteme/b-language-server/">LSP</a>, <a href="https://github.com/quoteme/b.nvim">Neovim extension</a> and <a href="https://github.com/quoteme/b.vscode">VSCode extension</a> for.</p>
 <p>The principle idea is that we can use the tree functor <img src="https://latex.codecogs.com/png.latex?F:%20%5Cmathcal%7BS%7D%20%5Cto%20%5Cmathcal%7BG%7D"> from the topos of trees to the topos of graphs, which I have defined in my thesis (and which indeed factors through the topos of level graphs <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BG%7D/L">). We consider morphisms <img src="https://latex.codecogs.com/png.latex?x:%20m%20%5Cto%20X"> for <img src="https://latex.codecogs.com/png.latex?m%5Cin%5Ctext%7BSub%7D(%5COmega)"> so truth values, i.e.&nbsp;making <img src="https://latex.codecogs.com/png.latex?x"> a generalized element of <img src="https://latex.codecogs.com/png.latex?X"> on the site of the truth value <img src="https://latex.codecogs.com/png.latex?m">. These are then given by paths in the tree <img src="https://latex.codecogs.com/png.latex?F(X)"> which are required to decrease in level for each step. The maximum depth is then given by <img src="https://latex.codecogs.com/png.latex?m"> under the isomorphism <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BN%7D%20%5Ccup%20%5C%7B%5Cinfty%5C%7D%0A%5Ccong%20%5Ctext%7BSub%7D(%5COmega)">. These paths represent the possible trajectories a system <img src="https://latex.codecogs.com/png.latex?X"> can take. At each level <img src="https://latex.codecogs.com/png.latex?n">, the next step down the tree is then given by an event that applies to <img src="https://latex.codecogs.com/png.latex?x%7C_n">, and we have as such <img src="https://latex.codecogs.com/png.latex?r%5EX_n(x%7C_%7Bn+1%7D)%20=%20x%7C_n">.</p>
 <p>Maybe I will continue this some day, but my goal would be to some day place the B method on a more type theoretical footing by considering the topos of trees as a model for it. For now, this is all I have time to write…</p>
+<p>To understand the gist of it however, let us just consider a simple toy example. We model an island connected by a bridge to the mainland. There is a total of <img src="https://latex.codecogs.com/png.latex?d"> cars on the mainland and they can drive onto the island if there is no car going the other way onto the mainland and vice versa. To model this, we consider the tuple <img src="https://latex.codecogs.com/png.latex?(a,b,c,d)">, where <img src="https://latex.codecogs.com/png.latex?a"> is the number of cars on the island, <img src="https://latex.codecogs.com/png.latex?b"> is the number of cars on the mainland, <img src="https://latex.codecogs.com/png.latex?c"> is the number of cars on the bridge going to the island and <img src="https://latex.codecogs.com/png.latex?d"> is the number of cars on the bridge going to the mainland. We can represent this in the following figure: <!-- <insert figure here!> --></p>
+<p>We can now consider a general type … :::{.callout-warning} Todo: finish this… :::</p>
 
 
 </section>
