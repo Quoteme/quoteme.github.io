@@ -44,15 +44,16 @@ videos about:
 <iframe src="https://www.youtube.com/embed/o-yBDYgUqZQ?controls=1&rel=0&start=2601" title="Richard Southwell: Topos Theory" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-This also prompted me to ask some professor at the end of Algebraic
+This also prompted me to ask some professor (name currently redacted) at the end of Algebraic
 Geometry I if we could do some topos theory, which he however declined, as he
 deemed this topic too complex to teach in an algebraic geometry lecture course.
 This sparked my interest even further, and naturally, after I learned that
-some professor published some work on interpretations of dependent
+another professor (name currently redacted) published some work on interpretations of dependent
 product ($\Pi$) and dependent sum ($\Sigma$) types using model categories, which
 was something that I needed for my masters thesis, I was hooked, since he is
 also especially knowledgeable in topos theory.
 
+:::{.callout-note collapse="true"}
 ## Dependent typing in category theory
 
 My biggest grief in category theory so far was that it lacked the proper
@@ -75,6 +76,7 @@ I still have not solved this problem, but I am still working on it (I heard for
 example that
 [categories with families](https://ncatlab.org/nlab/show/categories+with+families)
 might be one possible approach to that?).
+:::
 
 ## The topos of trees
 
@@ -85,11 +87,13 @@ internal intuitionistic logic.
 You can read my second bachelor thesis here:
 
 ::: {.callout-important}
-This thesis has not been reviewed yet.
+This thesis has not been reviewed yet!
+Until this is done, please wait for me to publish it.
 :::
 
 <iframe
-  src="../../bachelor2/ba.pdf"
+  <!-- lol, if you really want to see it, you found the draft link here :) src="../../bachelor2/ba.pdf" -->
+  src=""
   style="width:100%; height:600px; border:none;"
   title="Second bachelor thesis: The Topos of Trees (PDF)"
   height="600"
@@ -147,3 +151,18 @@ an event that applies to $x|_n$, and we have as such $r^X_n(x|_{n+1}) = x|_n$.
 Maybe I will continue this some day, but my goal would be to some day place the
 B method on a more type theoretical footing by considering the topos of trees as
 a model for it. For now, this is all I have time to write...
+
+To understand the gist of it however, let us just consider a simple toy example.
+We model an island connected by a bridge to the mainland. There is a total of 
+$d$ cars on the mainland and they can drive onto the island if there is no car
+going the other way onto the mainland and vice versa. To model this, we consider 
+the tuple $(a,b,c,d)$, where $a$ is the number of cars on the island, $b$ is the
+number of cars on the mainland, $c$ is the number of cars on the bridge going to the island and $d$
+is the number of cars on the bridge going to the mainland.
+We can represent this in the following figure:
+<!-- <insert figure here!> -->
+
+We can now consider a general type ...
+:::{.callout-warning}
+Todo: finish this...
+:::
