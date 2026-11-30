@@ -102,8 +102,9 @@ Important
 <p>This thesis has not been reviewed yet! Until this is done, please wait for me to publish it.</p>
 </div>
 </div>
-<p>&lt;iframe <!-- lol, if you really want to see it, you found the draft link here :) src="../../bachelor2/ba.pdf" --> src=“” style=“width:100%; height:600px; border:none;” title=“Second bachelor thesis: The Topos of Trees (PDF)” height=“600” &gt;</p>
-<p><a href="https://quoteme.github.io/bachelor2">The Topos of Trees (PDF)</a></p>
+<!-- <iframe -->
+<!--   <!-- lol, if you really want to see it, you found the draft link here :) src="../../bachelor2/ba.pdf" -->
+<p>–&gt; <!--   src="" --> <!--   style="width:100%; height:600px; border:none;" --> <!--   title="Second bachelor thesis: The Topos of Trees (PDF)" --> <!--   height="600" --> <!-- ></iframe> --> <!----> <!-- [The Topos of Trees (PDF)](https://quoteme.github.io/bachelor2) --></p>
 <p>If you are wondering what I did in my first bachelor thesis about algebraic geometry and cryptography, you can read about it <a href="../../posts/bachelorarbeit/">here</a>. And my masters thesis on <img src="https://latex.codecogs.com/png.latex?%5Cell%5E2">-invariants is <a href="../../posts/masterarbeit/">here</a>.</p>
 </section>
 <section id="unexpected-applications" class="level2">
