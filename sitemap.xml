@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://happel.ai/datenschutz.html</loc>
-    <lastmod>2026-11-17T20:32:23.919Z</lastmod>
+    <loc>https://happel.ai/</loc>
+    <lastmod>2026-12-13T11:33:33.758Z</lastmod>
   </url>
   <url>
-    <loc>https://happel.ai/shop/</loc>
-    <lastmod>2026-11-17T15:42:38.058Z</lastmod>
-  </url>
-  <url>
-    <loc>https://happel.ai/locations/</loc>
-    <lastmod>2026-11-13T19:36:32.078Z</lastmod>
+    <loc>https://happel.ai/projects.html</loc>
+    <lastmod>2026-11-13T19:36:32.325Z</lastmod>
   </url>
   <url>
     <loc>https://happel.ai/impressum.html</loc>
@@ -186,7 +182,7 @@
   </url>
   <url>
     <loc>https://happel.ai/posts/topos-of-trees/</loc>
-    <lastmod>2026-11-30T18:42:52.140Z</lastmod>
+    <lastmod>2026-11-30T22:25:21.679Z</lastmod>
   </url>
   <url>
     <loc>https://happel.ai/de/locations/</loc>
@@ -197,11 +193,15 @@
     <lastmod>2026-11-13T19:36:32.074Z</lastmod>
   </url>
   <url>
-    <loc>https://happel.ai/</loc>
-    <lastmod>2026-11-13T19:36:32.077Z</lastmod>
+    <loc>https://happel.ai/locations/</loc>
+    <lastmod>2026-11-13T19:36:32.078Z</lastmod>
   </url>
   <url>
-    <loc>https://happel.ai/projects.html</loc>
-    <lastmod>2026-11-13T19:36:32.325Z</lastmod>
+    <loc>https://happel.ai/shop/</loc>
+    <lastmod>2026-11-17T15:42:38.058Z</lastmod>
+  </url>
+  <url>
+    <loc>https://happel.ai/datenschutz.html</loc>
+    <lastmod>2026-11-17T20:32:23.919Z</lastmod>
   </url>
 </urlset>
