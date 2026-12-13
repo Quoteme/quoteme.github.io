@@ -50,9 +50,6 @@ website:
       - text: Shop
         icon: shop
         href: /shop/index.qmd#services
-      - text: Locations
-        icon: geo-alt
-        href: locations/index.qmd
       - text: Blog
         icon: journal-text
         href: blog.qmd
