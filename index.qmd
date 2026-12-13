@@ -75,26 +75,6 @@ engineering and app development__. We work remotely and on-site across Germany a
 :::
 :::
 
-## Who I work with {#industries}
-
-::: {.grid .service-grid}
-::: {.g-col-12 .g-col-md-4 .service-card}
-### {{< bi hospital >}} Hospitals & university clinics
-Clinical AI and data science on patient data, GDPR-compliant on-premises LLMs
-and RAG, security reviews of clinical IT.
-:::
-::: {.g-col-12 .g-col-md-4 .service-card}
-### {{< bi heart-pulse >}} Medical-device makers
-MDR-compliant medical software, cybersecurity audits and reverse engineering of
-device firmware, apps and protocols.
-:::
-::: {.g-col-12 .g-col-md-4 .service-card}
-### {{< bi building-lock >}} Critical infrastructure & industry
-Penetration testing and vulnerability research for KRITIS operators and
-industrial software (NIS2, IEC 62443), with responsible disclosure.
-:::
-:::
-
 ## Track record {#work}
 
 ::: {.grid .record-grid}
