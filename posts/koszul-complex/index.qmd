@@ -1,0 +1,25 @@
+---
+title: "What is the Koszul complex?"
+subtitle: "A continuation of my series about differential forms"
+author: "Luca Leon Happel"
+date: "2026-12-11"
+categories:
+  - math
+  - topology
+  - differential forms
+  - English
+format:
+  html:
+    code-fold: true
+draft: true
+---
+
+Previously we have seen the exterior algebra in my posts about [differential
+forms](../differential-forms-video-series/).
+One particularilry interesting application of them is to consider the 
+_Koszul complex_.
+
+:::{.callout-tip}
+The _Koszul complex_ $K_s\in \text{Chain}_A$ is a chain complex for a
+commutative ring $A$.
+:::

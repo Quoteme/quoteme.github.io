@@ -1,0 +1,26 @@
+---
+title: "Exo-Categories and Two-Level Type Theory"
+author: "Luca Leon Happel"
+date: "2026-12-01"
+categories: ["math", "category theory", "English"]
+bibliography: references.bib
+draft: true
+---
+
+Category theory is well known and we have used it previously extensively 
+(see for example my second bachelors thesis [here](../topos-of-trees/),
+or my various posts about sheaf theory [here](../sheaves_in_minecraft/)).
+Especially in my bachelors thesis we have seen the connection between type theory
+and category theory via _categorical logic_ (this connection was apparent before
+however, since we used Haskell [for example here](https://github.com/Quoteme/xmonad-luca).
+Lately we have switched focus to dependently typed languages, especially the
+proof assistant _Agda_, for which we developed a novel LSP server with Neovim
+and VS Code extensions [here](https://github.com/quoteme/agdalicious).
+One of the modes Agda has through the use of the `--two-level` PRAGMA is
+[two-level type theory](https://agda.readthedocs.io/en/latest/language/two-level.html)
+(abbreviated as "2LTT"). We wish to explore it and some of its related concepts.
+
+## Two-Level Type Theory
+
+We will closely follow the paper [@ahrensUnivalencePrinciple2025], which in turn
+refers to the paper [@annenkovTwoLevelTypeTheory2023] for its definition of 2LTT.
