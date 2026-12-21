@@ -1,0 +1,111 @@
+---
+title: "Anthropic's Rattle and My Second Bachelor's Thesis"
+author: "Luca Leon Happel"
+date: "2026-12-21"
+categories: ["math", "type theory", "topos theory", "category theory", "English"]
+image: "./assets/thesis-forest-streams.png"
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+---
+
+Rattle is Anthropic's newest programming language for high-performance,
+general-purpose programs with strong correctness guarantees, which they
+[just open-sourced](https://www.reddit.com/r/ClaudeAI/comments/1yoiaho/anthropic_just_opensourced_a_new_programming/).
+Internally, it uses "AnTT, the dependent type theory and proof assistant in
+which contracts and proofs are written", which is
+[based on cartesian cubical type theory](https://github.com/anthropics/rattle/blob/main/antt/README.md),
+as used by [Agda](https://agda.readthedocs.io/en/latest/language/cubical.html#cubical).
+In my [second bachelor's thesis](../topos-of-trees/) I wrote about the
+_topos of trees_, which is a simplified model of Agda's `--guarded` option, which
+"extends Agda with Nakano's later modality and guarded recursion based on Ticked
+(Cubical) Type Theory"
+([Agda docs](https://agda.readthedocs.io/en/latest/language/guarded.html)).
+
+The first thing to notice is the striking similarity AnTT has to Agda (and by
+extension Haskell):
+
+```antt
+from std.Nat use add_left_comm, zero, ℕ, ◌+◌
+from std.Path use refl, ◌≡◌
+
+infixr 5 ◌∷◌
+data Bag : Type 0 where
+  [] : Bag
+  ◌∷◌ : ℕ → Bag → Bag
+  -- A path constructor establishing that `Bag` is unordered
+  swap : (x y : ℕ) (xs : Bag) → x ∷ y ∷ xs ≡ y ∷ x ∷ xs
+
+sum : Bag → ℕ
+sum [] = zero
+sum (x ∷ xs) = x + sum xs
+-- Goal               : sum (x ∷ y ∷ xs) ≡ sum (y ∷ x ∷ xs)
+-- Goal (normal form) : x + (y + sum xs) ≡ y + (x + sum xs)
+-- add_left_comm      : (n m k : ℕ) → n + (m + k) ≡ m + (n + k)
+sum (swap x y xs i) = add_left_comm x y (sum xs) i
+
+total : sum (7 ∷ 8 ∷ 9 ∷ []) ≡ 24
+-- `sum` is opaque to the normalizer unless we ask to unfold it
+unfolding sum
+total = refl
+```
+
+AnTT, however, uses M-types for coinductive types (see the [overview](https://github.com/anthropics/rattle/blob/main/antt/docs/overview.md)
+and the [list of sources](https://github.com/anthropics/rattle/blob/main/antt/docs/sources.md)).
+AnTT specifically lists this source:
+
+> For the M-type of a container (`std.M`): Benedikt Ahrens, Paolo Capriotti and
+> Régis Spadotti, _Non-wellfounded trees in Homotopy Type Theory_ (TLCA 2015),
+> read as text: Lemma 11, Theorem 7, Lemma 14, Definition 16, Theorem 18 and
+> Theorem 21 are cited by those numbers.
+
+M-types themselves, as final coalgebras of polynomial endofunctors, were studied
+categorically before that, for example by Benno van den Berg and Federico De
+Marchi in _Non-well-founded trees in categories_
+([arXiv:math/0409158](https://arxiv.org/abs/math/0409158)). This is their
+abstract and introduction:
+
+![Abstract of van den Berg and De Marchi, _Non-well-founded trees in categories_ (2004).](./assets/vandenberg-demarchi-abstract.png)
+
+![Introduction (continued) of van den Berg and De Marchi, _Non-well-founded trees in categories_ (2004).](./assets/vandenberg-demarchi-intro.png)
+
+Notice the similarity to my second bachelor's thesis!
+
+![Introduction of my thesis, _The Topos of Trees_.](./assets/thesis-introduction.png)
+
+![Stratifying self-referential type definitions, from my thesis.](./assets/thesis-stratification.png)
+
+![The internal logic of a topos, from my thesis.](./assets/thesis-internal-logic.png)
+
+Indeed, there is a very close connection between these M-types, as described by
+Ahrens, Capriotti and Spadotti:
+
+![M-types, from Ahrens, Capriotti and Spadotti, _Non-wellfounded trees in Homotopy Type Theory_ (TLCA 2015).](./assets/ahrens-m-types.png)
+
+![Figure 1 (example of a tree) from Ahrens, Capriotti and Spadotti, _Non-wellfounded trees in Homotopy Type Theory_ (TLCA 2015).](./assets/ahrens-tree-figure.png)
+
+(Source: Benedikt Ahrens, Paolo Capriotti and Régis Spadotti,
+_Non-wellfounded trees in Homotopy Type Theory_, TLCA 2015,
+[arXiv:1504.02949](https://arxiv.org/abs/1504.02949).)
+
+And my bachelor's thesis:
+
+![Example 3.18 from my thesis: the forest $F(\mathtt{Str}(\mathtt{Bool}))$.](./assets/thesis-forest-streams.png)
+
+(For more interesting and fun constructions regarding M-types, terminal
+coalgebras of endofunctors and stratifications of self-referential type
+equations like in my thesis, look at the table on
+[this nLab page](https://ncatlab.org/nlab/show/terminal+coalgebra+for+an+endofunctor).)
+
+## Conclusion
+
+I am very happy that my bachelor's thesis topic turned out to be useful and so
+widely adopted! I was honestly just interested in topos theory, and the topos of
+trees seemed like one of the easiest non-trivial topics in that area. My initial
+idea was actually to go more into homotopy type theory (lol, crazy that this is
+actually also used as a base for AnTT/Rattle!), which I also did, but I ended up
+focusing more on the topos of trees.
+
+So, all in all, the bachelor's thesis was fun to write and surprisingly
+relevant! Who would have thought? Not me!
