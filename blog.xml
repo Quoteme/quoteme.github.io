@@ -10,7 +10,118 @@
 <atom:link href="https://happel.ai/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Luca Happel&#39;s blog on mathematics (algebra, algebraic geometry, topology, type theory, category theory), programming, IT security and AI.</description>
 <generator>quarto-1.9.37</generator>
-<lastBuildDate>Fri, 27 Nov 2026 23:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 20 Dec 2026 23:00:00 GMT</lastBuildDate>
+<item>
+  <title>Anthropic’s Rattle and My Second Bachelor’s Thesis</title>
+  <dc:creator>Luca Leon Happel</dc:creator>
+  <link>https://happel.ai/posts/rattle-topos-of-trees/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p>Rattle is Anthropic’s newest programming language for high-performance, general-purpose programs with strong correctness guarantees, which they <a href="https://www.reddit.com/r/ClaudeAI/comments/1yoiaho/anthropic_just_opensourced_a_new_programming/">just open-sourced</a>. Internally, it uses “AnTT, the dependent type theory and proof assistant in which contracts and proofs are written”, which is <a href="https://github.com/anthropics/rattle/blob/main/antt/README.md">based on cartesian cubical type theory</a>, as used by <a href="https://agda.readthedocs.io/en/latest/language/cubical.html#cubical">Agda</a>. In my <a href="../topos-of-trees/">second bachelor’s thesis</a> I wrote about the <em>topos of trees</em>, which is a simplified model of Agda’s <code>--guarded</code> option, which “extends Agda with Nakano’s later modality and guarded recursion based on Ticked (Cubical) Type Theory” (<a href="https://agda.readthedocs.io/en/latest/language/guarded.html">Agda docs</a>).</p>
+<p>The first thing to notice is the striking similarity AnTT has to Agda (and by extension Haskell):</p>
+<pre class="antt"><code>from std.Nat use add_left_comm, zero, ℕ, ◌+◌
+from std.Path use refl, ◌≡◌
+
+infixr 5 ◌∷◌
+data Bag : Type 0 where
+  [] : Bag
+  ◌∷◌ : ℕ → Bag → Bag
+  -- A path constructor establishing that `Bag` is unordered
+  swap : (x y : ℕ) (xs : Bag) → x ∷ y ∷ xs ≡ y ∷ x ∷ xs
+
+sum : Bag → ℕ
+sum [] = zero
+sum (x ∷ xs) = x + sum xs
+-- Goal               : sum (x ∷ y ∷ xs) ≡ sum (y ∷ x ∷ xs)
+-- Goal (normal form) : x + (y + sum xs) ≡ y + (x + sum xs)
+-- add_left_comm      : (n m k : ℕ) → n + (m + k) ≡ m + (n + k)
+sum (swap x y xs i) = add_left_comm x y (sum xs) i
+
+total : sum (7 ∷ 8 ∷ 9 ∷ []) ≡ 24
+-- `sum` is opaque to the normalizer unless we ask to unfold it
+unfolding sum
+total = refl</code></pre>
+<p>AnTT, however, uses M-types for coinductive types (see the <a href="https://github.com/anthropics/rattle/blob/main/antt/docs/overview.md">overview</a> and the <a href="https://github.com/anthropics/rattle/blob/main/antt/docs/sources.md">list of sources</a>). AnTT specifically lists this source:</p>
+<blockquote class="blockquote">
+<p>For the M-type of a container (<code>std.M</code>): Benedikt Ahrens, Paolo Capriotti and Régis Spadotti, <em>Non-wellfounded trees in Homotopy Type Theory</em> (TLCA 2015), read as text: Lemma 11, Theorem 7, Lemma 14, Definition 16, Theorem 18 and Theorem 21 are cited by those numbers.</p>
+</blockquote>
+<p>M-types themselves, as final coalgebras of polynomial endofunctors, were studied categorically before that, for example by Benno van den Berg and Federico De Marchi in <em>Non-well-founded trees in categories</em> (<a href="https://arxiv.org/abs/math/0409158">arXiv:math/0409158</a>). This is their abstract and introduction:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="./assets/vandenberg-demarchi-abstract.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Abstract of van den Berg and De Marchi, Non-well-founded trees in categories (2004)."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/vandenberg-demarchi-abstract.png" class="img-fluid figure-img" alt="Abstract of van den Berg and De Marchi, Non-well-founded trees in categories (2004)."></a></p>
+<figcaption>Abstract of van den Berg and De Marchi, <em>Non-well-founded trees in categories</em> (2004).</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="./assets/vandenberg-demarchi-intro.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Introduction (continued) of van den Berg and De Marchi, Non-well-founded trees in categories (2004)."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/vandenberg-demarchi-intro.png" class="img-fluid figure-img" alt="Introduction (continued) of van den Berg and De Marchi, Non-well-founded trees in categories (2004)."></a></p>
+<figcaption>Introduction (continued) of van den Berg and De Marchi, <em>Non-well-founded trees in categories</em> (2004).</figcaption>
+</figure>
+</div>
+<p>Notice the similarity to my second bachelor’s thesis!</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="./assets/thesis-introduction.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Introduction of my thesis, The Topos of Trees."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/thesis-introduction.png" class="img-fluid figure-img" alt="Introduction of my thesis, The Topos of Trees."></a></p>
+<figcaption>Introduction of my thesis, <em>The Topos of Trees</em>.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="./assets/thesis-stratification.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Stratifying self-referential type definitions, from my thesis."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/thesis-stratification.png" class="img-fluid figure-img" alt="Stratifying self-referential type definitions, from my thesis."></a></p>
+<figcaption>Stratifying self-referential type definitions, from my thesis.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="./assets/thesis-internal-logic.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="The internal logic of a topos, from my thesis."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/thesis-internal-logic.png" class="img-fluid figure-img" alt="The internal logic of a topos, from my thesis."></a></p>
+<figcaption>The internal logic of a topos, from my thesis.</figcaption>
+</figure>
+</div>
+<p>Indeed, there is a very close connection between these M-types, as described by Ahrens, Capriotti and Spadotti:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="./assets/ahrens-m-types.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="M-types, from Ahrens, Capriotti and Spadotti, Non-wellfounded trees in Homotopy Type Theory (TLCA 2015)."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/ahrens-m-types.png" class="img-fluid figure-img" alt="M-types, from Ahrens, Capriotti and Spadotti, Non-wellfounded trees in Homotopy Type Theory (TLCA 2015)."></a></p>
+<figcaption>M-types, from Ahrens, Capriotti and Spadotti, <em>Non-wellfounded trees in Homotopy Type Theory</em> (TLCA 2015).</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="./assets/ahrens-tree-figure.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure 1 (example of a tree) from Ahrens, Capriotti and Spadotti, Non-wellfounded trees in Homotopy Type Theory (TLCA 2015)."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/ahrens-tree-figure.png" class="img-fluid figure-img" alt="Figure 1 (example of a tree) from Ahrens, Capriotti and Spadotti, Non-wellfounded trees in Homotopy Type Theory (TLCA 2015)."></a></p>
+<figcaption>Figure 1 (example of a tree) from Ahrens, Capriotti and Spadotti, <em>Non-wellfounded trees in Homotopy Type Theory</em> (TLCA 2015).</figcaption>
+</figure>
+</div>
+<p>(Source: Benedikt Ahrens, Paolo Capriotti and Régis Spadotti, <em>Non-wellfounded trees in Homotopy Type Theory</em>, TLCA 2015, <a href="https://arxiv.org/abs/1504.02949">arXiv:1504.02949</a>.)</p>
+<p>And my bachelor’s thesis:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="./assets/thesis-forest-streams.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Example 3.18 from my thesis: the forest F(\mathtt{Str}(\mathtt{Bool}))."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/thesis-forest-streams.png" class="img-fluid figure-img" alt="Example 3.18 from my thesis: the forest F(\mathtt{Str}(\mathtt{Bool}))."></a></p>
+<figcaption>Example 3.18 from my thesis: the forest <img src="https://latex.codecogs.com/png.latex?F(%5Cmathtt%7BStr%7D(%5Cmathtt%7BBool%7D))">.</figcaption>
+</figure>
+</div>
+<p>(For more interesting and fun constructions regarding M-types, terminal coalgebras of endofunctors and stratifications of self-referential type equations like in my thesis, look at the table on <a href="https://ncatlab.org/nlab/show/terminal+coalgebra+for+an+endofunctor">this nLab page</a>.)</p>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>I am very happy that my bachelor’s thesis topic turned out to be useful and so widely adopted! I was honestly just interested in topos theory, and the topos of trees seemed like one of the easiest non-trivial topics in that area. My initial idea was actually to go more into homotopy type theory (lol, crazy that this is actually also used as a base for AnTT/Rattle!), which I also did, but I ended up focusing more on the topos of trees.</p>
+<p>So, all in all, the bachelor’s thesis was fun to write and surprisingly relevant! Who would have thought? Not me!</p>
+
+
+</section>
+
+ ]]></description>
+  <category>math</category>
+  <category>type theory</category>
+  <category>topos theory</category>
+  <category>category theory</category>
+  <category>English</category>
+  <guid>https://happel.ai/posts/rattle-topos-of-trees/</guid>
+  <pubDate>Sun, 20 Dec 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://happel.ai/posts/rattle-topos-of-trees/assets/thesis-forest-streams.png" medium="image" type="image/png" height="66" width="144"/>
+</item>
 <item>
   <title>second bachelor thesis: The Topos of Trees</title>
   <dc:creator>Luca Leon Happel</dc:creator>
@@ -14732,88 +14843,6 @@ if (outputEl) {{
   <guid>https://happel.ai/posts/corne-psp/</guid>
   <pubDate>Wed, 29 Oct 2025 23:00:00 GMT</pubDate>
   <media:content url="https://happel.ai/posts/corne-psp/thumbnail.jpeg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-  <title>Differentials, 0-forms and 1-forms – Placing (real) analysis on a rigorous footing</title>
-  <dc:creator>Luca Leon Happel</dc:creator>
-  <link>https://happel.ai/posts/one_forms/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<p>I have written about differential form before (<a href="../differential_forms/">What are „differential forms</a>), but there I have never adressed the elephant in the room, of <em>why</em>, we should consider <img src="https://latex.codecogs.com/png.latex?df"> as a covector field. Neither have I given any explanation about <em>what</em> <img src="https://latex.codecogs.com/png.latex?dx"> could mean. Even less so, what <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7Bdf%7D%7Bdx%7D"> could be.</p>
-<div class="cell" data-execution_count="1">
-<div id="tbl-initial-visualization" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="1">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-initial-visualization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Derivative visualized
-</figcaption>
-<div aria-describedby="tbl-initial-visualization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display">
-<div id="tbl-initial-visualization-1" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-subfloat-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-tbl" id="tbl-initial-visualization-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(a)
-</figcaption>
-<div aria-describedby="tbl-initial-visualization-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="https://happel.ai/posts/one_forms/index_files/figure-html/tbl-initial-visualization-output-1.png" id="tbl-initial-visualization-1" class="img-fluid figure-img" data-ref-parent="tbl-initial-visualization">
-</div>
-</figure>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-<p>In this plot, we can see the typical representation of how one can calculate the derivative of a function <img src="https://latex.codecogs.com/png.latex?f"> using <span style="color: red"><em>rise</em></span> over <span style="color: black"><em>run</em></span>. By taking the limit as <img src="https://latex.codecogs.com/png.latex?dx"> approaches <img src="https://latex.codecogs.com/png.latex?0">, we get the traditional derivative <span id="eq-traditional-definition"><img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac%7Bdf%7D%7Bdx%7D%5CBigg%7B%7C%7D_%7B%20x_0%20%7D%20:=%20%5Clim_%7Bh%5Cto%200%7D%20%5Cfrac%7Bf(x_0%20+%20h)-%20f(x_0)%7D%7Bh%7D%0A%5Ctag%7B1%7D"></span></p>
-<p>Implicitly we have evaluated our derivative at the position <img src="https://latex.codecogs.com/png.latex?x_0">. By varying this <img src="https://latex.codecogs.com/png.latex?x_0">, we get the derivative as it is often practically used, and it may also be written <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7Bdf%7D%7Bdx%7D(x)">.</p>
-<div id="2bda6902" class="cell" data-execution_count="2">
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://happel.ai/posts/one_forms/index_files/figure-html/cell-3-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>But how does this relate do <img src="https://latex.codecogs.com/png.latex?dx"> being some covector field? As a reminder, a covectorfield is just a mapping from points in an underlying topological space to covectors – also known as <em>linear functions</em> or <em>forms</em> (remembder that bilinear forms are just linear functions in two arguments, so the name <em>form</em> does not seem too out of place here).</p>
-<p>Well, lets take a step back and analyze Equation&nbsp;1 again. If we take a Table&nbsp;1, we can see that the <img src="https://latex.codecogs.com/png.latex?df%7C_%7Bx_0%7D"> here corresponds to a small nudge in the <img src="https://latex.codecogs.com/png.latex?f"> direction starting at <img src="https://latex.codecogs.com/png.latex?x_0">, which is <img src="https://latex.codecogs.com/png.latex?f(x_0%20+%20h)%20-%20f(x_0)"> in the limit above.</p>
-<p>How does this relate to <img src="https://latex.codecogs.com/png.latex?dx">? Here the first misunderstanding might occure. After all <img src="https://latex.codecogs.com/png.latex?x"> is a real number, not a function like <img src="https://latex.codecogs.com/png.latex?f">, so how can <img src="https://latex.codecogs.com/png.latex?d"> take both real numbers and functions as a parameter? The solution here is, that standard notation overloads the term “<img src="https://latex.codecogs.com/png.latex?x">”. The <img src="https://latex.codecogs.com/png.latex?x"> in the defintion <img src="https://latex.codecogs.com/png.latex?f(x)%20=%20%5Ctext%7Bsin%7D(x)+1"> is a parameter of <img src="https://latex.codecogs.com/png.latex?f"> and therefor in a different scope then the <img src="https://latex.codecogs.com/png.latex?x"> which is used in <img src="https://latex.codecogs.com/png.latex?dx">. The <img src="https://latex.codecogs.com/png.latex?x"> in <img src="https://latex.codecogs.com/png.latex?dx"> actually stands for a particular family of projections:</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Balign*%7D%0Ax%20&amp;:%20%5Cmathbb%7BR%7D%20%5Cto%20%5Cmathbb%7BR%7D%20&amp;%20x(v_1)%20=%20v_1%20%5C%5C%0A%20%20&amp;:%20%5Cmathbb%7BR%7D%5E2%20%5Cto%20%5Cmathbb%7BR%7D%20&amp;%20x%5Cbegin%7Bpmatrix%7D%0Av_1%20%5C%5C%0Av_2%0A%5Cend%7Bpmatrix%7D%20=%20v_1%20%5C%5C%0A%20%20&amp;:%20%5Cmathbb%7BR%7D%5E3%20%5Cto%20%5Cmathbb%7BR%7D%20&amp;%20x%5Cbegin%7Bpmatrix%7D%0Av_1%20%5C%5C%0Av_2%20%5C%5C%0Av_3%0A%5Cend%7Bpmatrix%7D%20=%20v_1%20%5C%5C%0A&amp;%20%5Cvdots%20%5C%5C%0A%20%20&amp;:%20%5Cmathbb%7BR%7D%5Ed%20%5Cto%20%5Cmathbb%7BR%7D%20&amp;%20x%5Cbegin%7Bpmatrix%7D%0Av_1%20%5C%5C%0A%5Cvdots%20%5C%5C%0Av_d%0A%5Cend%7Bpmatrix%7D%20=%20v_1%20%5C%5C%0A%5Cend%7Balign*%7D%0A"></p>
-<p>where we may pick the apropriate one depending on the current context. If we would like to be pedantic though, we could also fomalize the signature of <img src="https://latex.codecogs.com/png.latex?x"> as follows</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0Ax%20:%20%5Cbigsqcup_%7Bi=1,%20dots%7D%20%5Cmathbb%7BR%7D%5Ei%20%5Cto%20%5Cmathbb%7BR%7D,%20%5Cquad%20(v_i)_%7Bi=1,%20%5Cdots,%20d%7D%20%5Cmapsto%20v_1%0A"></p>
-<p>By doing this, we get some consistency between <img src="https://latex.codecogs.com/png.latex?df%7Cx_0"> which corresponds to <img src="https://latex.codecogs.com/png.latex?%5Clim_%7Bh%5Cto%200%7D%20f(x_0%20+%20h)%20-%20f(x_0)"> and <img src="https://latex.codecogs.com/png.latex?dx%7Cx_0">, which corresponds to <img src="https://latex.codecogs.com/png.latex?%5Clim_%7Bh%5Cto%200%7D%20x(x_0%20+%20h)%20-%20x(x_0)%20=%20%5Clim_%7Bh%5Cto%200%7D%20x_0%20+%20h%20-%20x_0%20=%20%5Clim_%7Bh%5Cto%200%7D%20h"></p>
-<p>Now we run into quite the conundrum though. If we were to simply define <img src="https://latex.codecogs.com/png.latex?df%7C_%7Bx_0%7D%20=%20%5Clim_%7Bh%5Cto%200%7D%20f(x_0%20+%20h)%20-%20f(x_0)">, we would run into the problem, that we calculate our limits too eagerly. We would then get <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7Bdf%7C_%7Bx_0%7D%7D%7Bdx%7C_%7Bx_0%7D%7D%20=%20%5Cfrac%7B%5Clim_%7Bh%5Cto%200%7D%20f(x_0%20+%20h)%20-%20f(x_0)%7D%20%7B%5Clim_%7Bh%5Cto%200%7D%20h%7D%20=%20%5Cfrac%7B0%7D%7B0%7D"> where the denominator would be zero, making the result <em>undefined</em>. To solve this problem, we wish to “defer” the evaluation of our limits until the end. We wish to “extract” the limits from any of the algebraic manipulations we wish to apply to <img src="https://latex.codecogs.com/png.latex?df"> and <img src="https://latex.codecogs.com/png.latex?dx"> until we are ready to do so. This leads us to our first definition of <em>the differential</em> <img src="https://latex.codecogs.com/png.latex?d"></p>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Balign*%7D%0Ad%20&amp;:%20%5Cunderbrace%7BC%5E0(%5Cmathbb%7BR%7D)%7D_%7Bf%7D%20%5Cto%20%5Cunderbrace%7B%5Cmathbb%7BR%7D%7D_%7Bx_0%7D%20%5Cto%20(%5Cunderbrace%7B%5Cmathbb%7BR%7D%7D_%7Bh%7D%20%5Cto%20%5Cmathbb%7BR%7D)%20%5C%5C%0Adf%7C_%7Bx_0%7D%20&amp;=%20h%20%5Cmapsto%20f(x_0%20+%20h)%20-%20f(x_0)%0A%5Cend%7Balign*%7D%0A"></p>
-<p>We use the notation of <a href="https://en.wikipedia.org/wiki/Currying">currying</a> here for simplicity. Now we can postpone any limits until the end: <img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac%7Bdf%7D%7Bdx%7D%5CBigg%7C_%7Bx_0%7D%20=%20h%20%5Cmapsto%20%5Cfrac%7Bf(x_0%20+%20h)%20-%20f(x_0)%7D%7Bx(x_0+h)%20-%20x(x_0)%7D%20%5C%5C%0A"> And we may use <a href="https://lean-lang.org/functional_programming_in_lean/Overloading-and-Type-Classes/Coercions/">coercion</a> to simplify our notation, so that <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7Bdf%7D%7Bdx%7D%5Cbigg%7C_%7Bx_0%7D"> and <img src="https://latex.codecogs.com/png.latex?%5Clim_%7Bh%20%5Cdownarrow%200%7D%5Cfrac%7Bdf%7D%7Bdx%7D%5Cbigg%7C_%7Bx_0%7D(h)"> may be used interchangeably (the notation for that would be <img src="https://latex.codecogs.com/png.latex?%5Cuparrow%5Cfrac%7Bdf%7D%7Bdx%7D%5Cbigg%7C_%7Bx_0%7D%20=%20%5Clim_%7Bh%20%5Cdownarrow%200%7D%5Cfrac%7Bdf%7D%7Bdx%7D%5Cbigg%7C_%7Bx_0%7D(h)">). Normally we would also require that <img src="https://latex.codecogs.com/png.latex?%5Clim_%7Bh%20%5Cdownarrow%200%7D%5Cfrac%7Bdf%7D%7Bdx%7D%5Cbigg%7C_%7Bx_0%7D(h)%20=%20-%5Clim_%7Bh%20%5Cuparrow%200%7D%5Cfrac%7Bdf%7D%7Bdx%7D%5Cbigg%7C_%7Bx_0%7D(h)"> This means, that for any formula, the limit may only be taken as a “post processing” effect on it.</p>
-<p>Because both <img src="https://latex.codecogs.com/png.latex?f"> and <img src="https://latex.codecogs.com/png.latex?x"> (or any differentiable function <img src="https://latex.codecogs.com/png.latex?g">) must be differentiable at each point <img src="https://latex.codecogs.com/png.latex?x_0">, which means that the limit above must exist there, we can in fact regard <img src="https://latex.codecogs.com/png.latex?dg"> as a covector field:</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Balign*%7D%0Adg%20&amp;:%20%5Cmathbb%7BR%7D%20%5Cto%20%5Cmathbb%7BR%7D%5E*%20%5C%5C%0Ax_0%20&amp;%5Cmapsto%20%5Cleft(%5Clambda%20%5Cmapsto%20%5Clambda%20%5Ccdot%20%5Cunderbrace%7B%5Cleft(%5Clim_%7Bh%20%5Cto%200%7D%20g(x_0%20+%20h)%20-%20g(x_0)%5Cright)%7D_%7B%5Ctext%7Bscalar,%20because%20of%20%7D%20g%20%5Cin%20C%5E0(%5Cmathbb%7BR%7D)%7D%5Cright)%0A%5Cend%7Balign*%7D%0A"></p>
-<p>After this, we can now generalize <img src="https://latex.codecogs.com/png.latex?d"> to the <em>exterior derivative</em> real manifolds <img src="https://latex.codecogs.com/png.latex?%5COmega">, by considering <img src="https://latex.codecogs.com/png.latex?%5Cbigwedge%5E0%20%5COmega"> as <img src="https://latex.codecogs.com/png.latex?%5COmega"> and extendint the above definiton to work on <img src="https://latex.codecogs.com/png.latex?%5COmega"> as well and not just <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BR%7D">.</p>
-<p>Additionally, this might give some insights into what <img src="https://latex.codecogs.com/png.latex?%0A%5Cint_a%5Eb%20f(x)%20dx%0A"> could mean. Due to the Riemann integral, we like to think about summming up increasingly small rectangles of height <img src="https://latex.codecogs.com/png.latex?f(x)"> and width <img src="https://latex.codecogs.com/png.latex?dx">. Here we again take the approach of wrapping the sum in a lazily evaluated formula to which we apply this limit post-processing which we get from <img src="https://latex.codecogs.com/png.latex?dx"> for free.</p>
-<hr>
-<p>How does this relate to the <a href="https://en.wikipedia.org/wiki/Pushforward_(differential)">definition of a differential</a> like this: <img src="https://latex.codecogs.com/png.latex?%20d%20f_x%20:%20T_x%20M%20%5Cto%20T_%7Bf(x)%7D%20N%20"> if <img src="https://latex.codecogs.com/png.latex?f%20:%20M%20%5Cto%20N"> is a <img src="https://latex.codecogs.com/png.latex?C%5E0"> map between real manifolds? This turns out to be a more somewhat more general way of defining differentials, which overlaps with our definition if <img src="https://latex.codecogs.com/png.latex?M"> and <img src="https://latex.codecogs.com/png.latex?N"> are <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BR%7D">. Here the parameters <img src="https://latex.codecogs.com/png.latex?f%20%5Cin%20C%5E0"> and <img src="https://latex.codecogs.com/png.latex?x%20%5Cin%20M"> are already given, which explains why the following red terms are missing</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Balign*%7D%0Ad%20&amp;:%20%5Ctextcolor%7Bred%7D%7B%5Cunderbrace%7BC%5E0(%5Cmathbb%7BR%7D)%7D_%7Bf%7D%20%5Cto%20%5Cunderbrace%7B%5Cmathbb%7BR%7D%7D_%7Bx_0%7D%20%5Cto%7D%20(%5Cunderbrace%7B%5Ctextcolor%7Bgreen%7D%7B%5Cmathbb%7BR%7D%7D%7D_%7Bh%7D%20%5Cto%20%5Ctextcolor%7Bblue%7D%7B%5Cmathbb%7BR%7D%7D)%20%5C%5C%0Adf%7C_%7Bx_0%7D%20&amp;=%20h%20%5Cmapsto%20f(x_0%20+%20h)%20-%20f(x_0)%0A%5Cend%7Balign*%7D%0A"></p>
-<p>We can also identify that the <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BR%7D"> which inhabits <img src="https://latex.codecogs.com/png.latex?h"> actually is <img src="https://latex.codecogs.com/png.latex?%5Ctextcolor%7Bgreen%7D%7BT_%7Bx_0%7D%20%5Cmathbb%7BR%7D%20%5Ccong%20%5Cmathbb%7BR%7D%7D">, because the purpose of <img src="https://latex.codecogs.com/png.latex?h"> was to model a tiny nudge away from <img src="https://latex.codecogs.com/png.latex?x_0">, i.e.&nbsp;a point living on the tangent space of <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BR%7D"> at <img src="https://latex.codecogs.com/png.latex?x_0">. Lastly, it is easy to see that the last <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BR%7D"> in our signature actually just corresponds to the tangent space of <img src="https://latex.codecogs.com/png.latex?f(x_0)">, which we can easily see by comparing <img src="https://latex.codecogs.com/png.latex?f(x_0%20+%20h)%20-%20f(x_0)"> to the definition of the tangent space of <img src="https://latex.codecogs.com/png.latex?f(x_0)"> and so we get <img src="https://latex.codecogs.com/png.latex?%5Ctextcolor%7Bblue%7D%7BT_%7Bf(x_0)%7D%20%5Cmathbb%7BR%7D%20%5Ccong%20%5Cmathbb%7BR%7D%7D">.</p>
-<hr>
-<p>By fixing <img src="https://latex.codecogs.com/png.latex?f">, we get <img src="https://latex.codecogs.com/png.latex?df%20:%20%5Ctextcolor%7Bred%7D%7BR%7D%20%5Cto%20%5Cunderbrace%7B%5Ctextcolor%7Bgreen%7D%7B%5Cmathbb%7BR%7D%7D%20%5Cto%20%5Ctextcolor%7Bblue%7D%7B%5Cmathbb%7BR%7D%7D%7D_%7B%5Cmathbb%7BR%7D%5E*%7D"> which is just a covectorfield, otherwise known as a <a href="https://en.wikipedia.org/wiki/Differential_form#Vector_field_structures">differential 1-form</a>. Generalizing this, we would get <img src="https://latex.codecogs.com/png.latex?d%20:%20%5Ctextcolor%7Bpurple%7D%7B(f%20:%20M%20%5Cto%20N)%7D%20%5Cto%20%5Ctextcolor%7Bred%7D%7B(x%20:%20M)%7D%20%5Cto%20%5Ctextcolor%7Bgreen%7D%7BT_%5Ctextcolor%7Bred%7D%7Bx%7DM%7D%20%5Cto%20%5Ctextcolor%7Bblue%7D%7BT_%7B%5Ctextcolor%7Bpurple%7D%7Bf(%5Ctextcolor%7Bred%7D%7Bx%7D)%7D%7DN%7D"> We have identified <img src="https://latex.codecogs.com/png.latex?T_x%20M"> with <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BR%7D"> here, while in fact <img src="https://latex.codecogs.com/png.latex?T_x%20M"> consists of all smooth maps <img src="https://latex.codecogs.com/png.latex?s:%20%5B-1,1%5D%20%5Cto%20M"> such that <img src="https://latex.codecogs.com/png.latex?s(0)%20=%20x"> under the equivalence relation <img src="https://latex.codecogs.com/png.latex?s%20%5Csim%20r%20%5CLeftrightarrow%20%5Cfrac%7B%5Cpartial%20s%7D%7B%5Cpartial%20t%7D%7C_%7Bt=0%7D%20=%20%5Cfrac%7B%5Cpartial%20r%7D%7B%5Cpartial%20t%7D%7C_%7Bt=0%7D">. We are in fact allowed to use these derivatives <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B%5Cpartial%20r%7D%7B%5Cpartial%20t%7D%7C_%7Bt=0%7D"> here, because we have already defined them for maps <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BR%7D%5Cto%5Cmathbb%7BR%7D"> above. So formally, we get: <img src="https://latex.codecogs.com/png.latex?%0AT_x%20M%20=%20%5Cfrac%7B%5C%7Bs%20:%20%5B-1,%201%5D%20%5Cto%20M%20%5Cmid%20s(0)=x%20%5C%7D%7D%7B%5Csim%7D%0A"> How does this relate to the <em>intrinsic definition</em> of differential <img src="https://latex.codecogs.com/png.latex?n">-forms as smooth sections of the <img src="https://latex.codecogs.com/png.latex?n">th exterior power of the cotangent bundle of <img src="https://latex.codecogs.com/png.latex?M">? Here, we are not given any <img src="https://latex.codecogs.com/png.latex?%5Ctextcolor%7Bpurple%7D%7B(f%20:%20M%20%5Cto%20N)%7D">. Instead, we only want to take a look at the final <img src="https://latex.codecogs.com/png.latex?%5Ctextcolor%7Bgreen%7D%7BT_%5Ctextcolor%7Bred%7D%7Bx%7DM%7D%20%5Cto%20%5Ctextcolor%7Bblue%7D%7BT_%7B%5Ctextcolor%7Bpurple%7D%7Bf(%5Ctextcolor%7Bred%7D%7Bx%7D)%7D%7DN%7D"> and we also want to work with only one manifold, so we need to also get rid of either <img src="https://latex.codecogs.com/png.latex?M"> or <img src="https://latex.codecogs.com/png.latex?N">. How do we do this, if we are not given any <img src="https://latex.codecogs.com/png.latex?f">?</p>
-<p>Let us take a step back. We introduced these differentials and differential forms for two different uses. Differentials for working with infinitesimal changes and differential forms for working with infinitesimal changes mapped over a region of space. We are primarily interested in the second, because of integrating these differential forms and we normally consider integrals as measuring some area, i.e.&nbsp;a scalar value. This is the crucial part: we set <img src="https://latex.codecogs.com/png.latex?N"> to <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BR%7D"> and we only consider functions <img src="https://latex.codecogs.com/png.latex?f%20:%20M%20%5Cto%20%5Cmathbb%7BR%7D"> just as defined in definition 2.1.13 of <a href="https://math.mit.edu/classes/18.952/2018SP/files/18.952_book.pdf">Differential Forms by Victor Guillemin &amp; Peter J. Haine</a>.</p>
-<p>Now, we get the traditional definition of a differential 1-form: <img src="https://latex.codecogs.com/png.latex?d%20:%20%5Ctextcolor%7Bpurple%7D%7B(f%20:%20M%20%5Cto%20%5Cmathbb%7BR%7D)%7D%20%5Cto%20%5Ctextcolor%7Bred%7D%7B(x%20:%20M)%7D%20%5Cto%20%5Cunderbrace%7B%5Ctextcolor%7Bgreen%7D%7BT_%5Ctextcolor%7Bred%7D%7Bx%7DM%7D%20%5Cto%20%5Cunderbrace%7B%5Ctextcolor%7Bblue%7D%7BT_%7B%5Ctextcolor%7Bpurple%7D%7Bf(%5Ctextcolor%7Bred%7D%7Bx%7D)%7D%7D%5Cmathbb%7BR%7D%7D%7D_%7B%5Ccong%20%5Cmathbb%7BR%7D%7D%7D_%7B%5Ctextcolor%7Bgreen%7D%7BT_%5Ctextcolor%7Bred%7D%7Bx%7DM%5E*%7D%7D"></p>
-<p>We can avoid some of the dependent typing here, by requireing that a differential 1-form <img src="https://latex.codecogs.com/png.latex?%5Comega"> is a smooth (or <img src="https://latex.codecogs.com/png.latex?C%5E0">) section of <img src="https://latex.codecogs.com/png.latex?%5Ctextcolor%7Bgreen%7D%7BTM%5E*%7D">, denoted by <img src="https://latex.codecogs.com/png.latex?%5Comega%20:%20%5CGamma(M,%20%5Ctextcolor%7Bgreen%7D%7BTM%5E*%7D)">. But this really just boils down to notation. In the above definition we can more easily see that for each differential form <img src="https://latex.codecogs.com/png.latex?%5Comega%20:%20%5CGamma(M,%20%5Ctextcolor%7Bgreen%7D%7BTM%5E*%7D)"> there is an associated <img src="https://latex.codecogs.com/png.latex?f:%20M%20%5Cto%20%5Cmathbb%7BR%7D">, such that <img src="https://latex.codecogs.com/png.latex?df%20=%20%5Comega">.</p>
-<p>Using only the work we have put in so far and the traditional riemann integral, we can define <img src="https://latex.codecogs.com/png.latex?%5Cint_M%20%5Comega%20=%20%5Cint_M%20df"> for <img src="https://latex.codecogs.com/png.latex?M%20%5Csubseteq%20%5Cmathbb%7BR%7D"> and we get <img src="https://latex.codecogs.com/png.latex?%5Cint_M%20%5Comega%20=%20-%20%5Cint_(M)%20g%5Comega"> for <img src="https://latex.codecogs.com/png.latex?g:%20M%20%5Cto%20M"> orientation reversing.</p>
-<p>But we paid a big price: We may only integrate functions of the form <img src="https://latex.codecogs.com/png.latex?f:%20M%20%5Cto%0A%5Cmathbb%7BR%7D"> for <img src="https://latex.codecogs.com/png.latex?M%20%5Csubseteq%20%5Cmathbb%7BR%7D">. To fix this, we need the wedge product.</p>
-
-
-
- ]]></description>
-  <category>mathematics</category>
-  <category>differential geometry</category>
-  <category>differential forms</category>
-  <category>English</category>
-  <guid>https://happel.ai/posts/one_forms/</guid>
-  <pubDate>Fri, 26 Sep 2025 22:00:00 GMT</pubDate>
 </item>
 </channel>
 </rss>

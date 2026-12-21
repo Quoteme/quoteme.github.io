@@ -6,6 +6,7 @@
   {
     "listing": "/blog.html",
     "items": [
+      "/posts/rattle-topos-of-trees/index.html",
       "/posts/topos-of-trees/index.html",
       "/posts/mandatory-access-control/index.html",
       "/posts/mathcraft/index.html",
