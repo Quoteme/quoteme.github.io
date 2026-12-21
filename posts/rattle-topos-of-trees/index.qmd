@@ -26,6 +26,7 @@ _topos of trees_, which is a simplified model of Agda's `--guarded` option, whic
 The first thing to notice is the striking similarity AnTT has to Agda (and by
 extension Haskell):
 
+:::{.callout-note collapse="true" title="Example: an unordered bag of natural numbers in AnTT"}
 ```antt
 from std.Nat use add_left_comm, zero, ℕ, ◌+◌
 from std.Path use refl, ◌≡◌
@@ -50,6 +51,7 @@ total : sum (7 ∷ 8 ∷ 9 ∷ []) ≡ 24
 unfolding sum
 total = refl
 ```
+:::
 
 AnTT, however, uses M-types for coinductive types (see the [overview](https://github.com/anthropics/rattle/blob/main/antt/docs/overview.md)
 and the [list of sources](https://github.com/anthropics/rattle/blob/main/antt/docs/sources.md)).
@@ -66,24 +68,30 @@ Marchi in _Non-well-founded trees in categories_
 ([arXiv:math/0409158](https://arxiv.org/abs/math/0409158)). This is their
 abstract and introduction:
 
-![Abstract of van den Berg and De Marchi, _Non-well-founded trees in categories_ (2004).](./assets/vandenberg-demarchi-abstract.png)
+:::{layout-ncol="3"}
+![Abstract of van den Berg and De Marchi, _Non-well-founded trees in categories_ (2004).](./assets/vandenberg-demarchi-abstract.png){.lightbox group="vandenberg-demarchi"}
 
-![Introduction (continued) of van den Berg and De Marchi, _Non-well-founded trees in categories_ (2004).](./assets/vandenberg-demarchi-intro.png)
+![Introduction (continued) of van den Berg and De Marchi, _Non-well-founded trees in categories_ (2004).](./assets/vandenberg-demarchi-intro.png){.lightbox group="vandenberg-demarchi"}
+:::
 
 Notice the similarity to my second bachelor's thesis!
 
-![Introduction of my thesis, _The Topos of Trees_.](./assets/thesis-introduction.png)
+:::{layout-ncol="3"}
+![Introduction of my thesis, _The Topos of Trees_.](./assets/thesis-introduction.png){.lightbox group="thesis"}
 
-![Stratifying self-referential type definitions, from my thesis.](./assets/thesis-stratification.png)
+![Stratifying self-referential type definitions, from my thesis.](./assets/thesis-stratification.png){.lightbox group="thesis"}
 
-![The internal logic of a topos, from my thesis.](./assets/thesis-internal-logic.png)
+![The internal logic of a topos, from my thesis.](./assets/thesis-internal-logic.png){.lightbox group="thesis"}
+:::
 
 Indeed, there is a very close connection between these M-types, as described by
 Ahrens, Capriotti and Spadotti:
 
-![M-types, from Ahrens, Capriotti and Spadotti, _Non-wellfounded trees in Homotopy Type Theory_ (TLCA 2015).](./assets/ahrens-m-types.png)
+:::{layout-ncol="3"}
+![M-types, from Ahrens, Capriotti and Spadotti, _Non-wellfounded trees in Homotopy Type Theory_ (TLCA 2015).](./assets/ahrens-m-types.png){.lightbox group="ahrens"}
 
-![Figure 1 (example of a tree) from Ahrens, Capriotti and Spadotti, _Non-wellfounded trees in Homotopy Type Theory_ (TLCA 2015).](./assets/ahrens-tree-figure.png)
+![Figure 1 (example of a tree) from Ahrens, Capriotti and Spadotti, _Non-wellfounded trees in Homotopy Type Theory_ (TLCA 2015).](./assets/ahrens-tree-figure.png){.lightbox group="ahrens"}
+:::
 
 (Source: Benedikt Ahrens, Paolo Capriotti and Régis Spadotti,
 _Non-wellfounded trees in Homotopy Type Theory_, TLCA 2015,
@@ -91,7 +99,7 @@ _Non-wellfounded trees in Homotopy Type Theory_, TLCA 2015,
 
 And my bachelor's thesis:
 
-![Example 3.18 from my thesis: the forest $F(\mathtt{Str}(\mathtt{Bool}))$.](./assets/thesis-forest-streams.png)
+![Example 3.18 from my thesis: the forest $F(\mathtt{Str}(\mathtt{Bool}))$.](./assets/thesis-forest-streams.png){.lightbox group="thesis"}
 
 (For more interesting and fun constructions regarding M-types, terminal
 coalgebras of endofunctors and stratifications of self-referential type
@@ -100,8 +108,9 @@ equations like in my thesis, look at the table on
 
 ## Conclusion
 
-I am very happy that my bachelor's thesis topic turned out to be useful and so
-widely adopted! I was honestly just interested in topos theory, and the topos of
+I am very happy that the topics related to my bachelor's thesis turned out to
+be actually useful and so widely adopted! It honestly surprises me a lot that my
+"abstract nonsense" sees such massive usage. I was honestly just interested in topos theory, and the topos of
 trees seemed like one of the easiest non-trivial topics in that area. My initial
 idea was actually to go more into homotopy type theory (lol, crazy that this is
 actually also used as a base for AnTT/Rattle!), which I also did, but I ended up
