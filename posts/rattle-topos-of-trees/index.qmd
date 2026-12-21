@@ -109,8 +109,8 @@ equations like in my thesis, look at the table on
 ## Conclusion
 
 I am very happy that the topics related to my bachelor's thesis turned out to
-be actually useful and so widely adopted! It honestly surprises me a lot that my
-"abstract nonsense" sees such massive usage. I was honestly just interested in topos theory, and the topos of
+be actually useful and so widely adopted! It honestly surprises me a lot that the
+"abstract nonsense" I like so much sees such massive usage! I was honestly just interested in topos theory, and the topos of
 trees seemed like one of the easiest non-trivial topics in that area. My initial
 idea was actually to go more into homotopy type theory (lol, crazy that this is
 actually also used as a base for AnTT/Rattle!), which I also did, but I ended up
