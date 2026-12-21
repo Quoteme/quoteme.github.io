@@ -24,6 +24,18 @@
 
 <p>Rattle is Anthropic’s newest programming language for high-performance, general-purpose programs with strong correctness guarantees, which they <a href="https://www.reddit.com/r/ClaudeAI/comments/1yoiaho/anthropic_just_opensourced_a_new_programming/">just open-sourced</a>. Internally, it uses “AnTT, the dependent type theory and proof assistant in which contracts and proofs are written”, which is <a href="https://github.com/anthropics/rattle/blob/main/antt/README.md">based on cartesian cubical type theory</a>, as used by <a href="https://agda.readthedocs.io/en/latest/language/cubical.html#cubical">Agda</a>. In my <a href="../topos-of-trees/">second bachelor’s thesis</a> I wrote about the <em>topos of trees</em>, which is a simplified model of Agda’s <code>--guarded</code> option, which “extends Agda with Nakano’s later modality and guarded recursion based on Ticked (Cubical) Type Theory” (<a href="https://agda.readthedocs.io/en/latest/language/guarded.html">Agda docs</a>).</p>
 <p>The first thing to notice is the striking similarity AnTT has to Agda (and by extension Haskell):</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Example: an unordered bag of natural numbers in AnTT">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example: an unordered bag of natural numbers in AnTT
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <pre class="antt"><code>from std.Nat use add_left_comm, zero, ℕ, ◌+◌
 from std.Path use refl, ◌≡◌
 
@@ -46,67 +58,96 @@ total : sum (7 ∷ 8 ∷ 9 ∷ []) ≡ 24
 -- `sum` is opaque to the normalizer unless we ask to unfold it
 unfolding sum
 total = refl</code></pre>
+</div>
+</div>
+</div>
 <p>AnTT, however, uses M-types for coinductive types (see the <a href="https://github.com/anthropics/rattle/blob/main/antt/docs/overview.md">overview</a> and the <a href="https://github.com/anthropics/rattle/blob/main/antt/docs/sources.md">list of sources</a>). AnTT specifically lists this source:</p>
 <blockquote class="blockquote">
 <p>For the M-type of a container (<code>std.M</code>): Benedikt Ahrens, Paolo Capriotti and Régis Spadotti, <em>Non-wellfounded trees in Homotopy Type Theory</em> (TLCA 2015), read as text: Lemma 11, Theorem 7, Lemma 14, Definition 16, Theorem 18 and Theorem 21 are cited by those numbers.</p>
 </blockquote>
 <p>M-types themselves, as final coalgebras of polynomial endofunctors, were studied categorically before that, for example by Benno van den Berg and Federico De Marchi in <em>Non-well-founded trees in categories</em> (<a href="https://arxiv.org/abs/math/0409158">arXiv:math/0409158</a>). This is their abstract and introduction:</p>
+<div class="quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="./assets/vandenberg-demarchi-abstract.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Abstract of van den Berg and De Marchi, Non-well-founded trees in categories (2004)."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/vandenberg-demarchi-abstract.png" class="img-fluid figure-img" alt="Abstract of van den Berg and De Marchi, Non-well-founded trees in categories (2004)."></a></p>
+<p><a href="./assets/vandenberg-demarchi-abstract.png" class="lightbox" data-gallery="vandenberg-demarchi" title="Abstract of van den Berg and De Marchi, Non-well-founded trees in categories (2004)."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/vandenberg-demarchi-abstract.png" class="img-fluid figure-img" alt="Abstract of van den Berg and De Marchi, Non-well-founded trees in categories (2004)."></a></p>
 <figcaption>Abstract of van den Berg and De Marchi, <em>Non-well-founded trees in categories</em> (2004).</figcaption>
 </figure>
 </div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="./assets/vandenberg-demarchi-intro.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Introduction (continued) of van den Berg and De Marchi, Non-well-founded trees in categories (2004)."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/vandenberg-demarchi-intro.png" class="img-fluid figure-img" alt="Introduction (continued) of van den Berg and De Marchi, Non-well-founded trees in categories (2004)."></a></p>
+<p><a href="./assets/vandenberg-demarchi-intro.png" class="lightbox" data-gallery="vandenberg-demarchi" title="Introduction (continued) of van den Berg and De Marchi, Non-well-founded trees in categories (2004)."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/vandenberg-demarchi-intro.png" class="img-fluid figure-img" alt="Introduction (continued) of van den Berg and De Marchi, Non-well-founded trees in categories (2004)."></a></p>
 <figcaption>Introduction (continued) of van den Berg and De Marchi, <em>Non-well-founded trees in categories</em> (2004).</figcaption>
 </figure>
 </div>
+</div>
+</div>
+</div>
 <p>Notice the similarity to my second bachelor’s thesis!</p>
+<div class="quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="./assets/thesis-introduction.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Introduction of my thesis, The Topos of Trees."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/thesis-introduction.png" class="img-fluid figure-img" alt="Introduction of my thesis, The Topos of Trees."></a></p>
+<p><a href="./assets/thesis-introduction.png" class="lightbox" data-gallery="thesis" title="Introduction of my thesis, The Topos of Trees."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/thesis-introduction.png" class="img-fluid figure-img" alt="Introduction of my thesis, The Topos of Trees."></a></p>
 <figcaption>Introduction of my thesis, <em>The Topos of Trees</em>.</figcaption>
 </figure>
 </div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="./assets/thesis-stratification.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Stratifying self-referential type definitions, from my thesis."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/thesis-stratification.png" class="img-fluid figure-img" alt="Stratifying self-referential type definitions, from my thesis."></a></p>
+<p><a href="./assets/thesis-stratification.png" class="lightbox" data-gallery="thesis" title="Stratifying self-referential type definitions, from my thesis."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/thesis-stratification.png" class="img-fluid figure-img" alt="Stratifying self-referential type definitions, from my thesis."></a></p>
 <figcaption>Stratifying self-referential type definitions, from my thesis.</figcaption>
 </figure>
 </div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="./assets/thesis-internal-logic.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="The internal logic of a topos, from my thesis."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/thesis-internal-logic.png" class="img-fluid figure-img" alt="The internal logic of a topos, from my thesis."></a></p>
+<p><a href="./assets/thesis-internal-logic.png" class="lightbox" data-gallery="thesis" title="The internal logic of a topos, from my thesis."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/thesis-internal-logic.png" class="img-fluid figure-img" alt="The internal logic of a topos, from my thesis."></a></p>
 <figcaption>The internal logic of a topos, from my thesis.</figcaption>
 </figure>
 </div>
+</div>
+</div>
+</div>
 <p>Indeed, there is a very close connection between these M-types, as described by Ahrens, Capriotti and Spadotti:</p>
+<div class="quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="./assets/ahrens-m-types.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="M-types, from Ahrens, Capriotti and Spadotti, Non-wellfounded trees in Homotopy Type Theory (TLCA 2015)."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/ahrens-m-types.png" class="img-fluid figure-img" alt="M-types, from Ahrens, Capriotti and Spadotti, Non-wellfounded trees in Homotopy Type Theory (TLCA 2015)."></a></p>
+<p><a href="./assets/ahrens-m-types.png" class="lightbox" data-gallery="ahrens" title="M-types, from Ahrens, Capriotti and Spadotti, Non-wellfounded trees in Homotopy Type Theory (TLCA 2015)."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/ahrens-m-types.png" class="img-fluid figure-img" alt="M-types, from Ahrens, Capriotti and Spadotti, Non-wellfounded trees in Homotopy Type Theory (TLCA 2015)."></a></p>
 <figcaption>M-types, from Ahrens, Capriotti and Spadotti, <em>Non-wellfounded trees in Homotopy Type Theory</em> (TLCA 2015).</figcaption>
 </figure>
 </div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="./assets/ahrens-tree-figure.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure 1 (example of a tree) from Ahrens, Capriotti and Spadotti, Non-wellfounded trees in Homotopy Type Theory (TLCA 2015)."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/ahrens-tree-figure.png" class="img-fluid figure-img" alt="Figure 1 (example of a tree) from Ahrens, Capriotti and Spadotti, Non-wellfounded trees in Homotopy Type Theory (TLCA 2015)."></a></p>
+<p><a href="./assets/ahrens-tree-figure.png" class="lightbox" data-gallery="ahrens" title="Figure 1 (example of a tree) from Ahrens, Capriotti and Spadotti, Non-wellfounded trees in Homotopy Type Theory (TLCA 2015)."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/ahrens-tree-figure.png" class="img-fluid figure-img" alt="Figure 1 (example of a tree) from Ahrens, Capriotti and Spadotti, Non-wellfounded trees in Homotopy Type Theory (TLCA 2015)."></a></p>
 <figcaption>Figure 1 (example of a tree) from Ahrens, Capriotti and Spadotti, <em>Non-wellfounded trees in Homotopy Type Theory</em> (TLCA 2015).</figcaption>
 </figure>
+</div>
+</div>
+</div>
 </div>
 <p>(Source: Benedikt Ahrens, Paolo Capriotti and Régis Spadotti, <em>Non-wellfounded trees in Homotopy Type Theory</em>, TLCA 2015, <a href="https://arxiv.org/abs/1504.02949">arXiv:1504.02949</a>.)</p>
 <p>And my bachelor’s thesis:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="./assets/thesis-forest-streams.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Example 3.18 from my thesis: the forest F(\mathtt{Str}(\mathtt{Bool}))."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/thesis-forest-streams.png" class="img-fluid figure-img" alt="Example 3.18 from my thesis: the forest F(\mathtt{Str}(\mathtt{Bool}))."></a></p>
+<p><a href="./assets/thesis-forest-streams.png" class="lightbox" data-gallery="thesis" title="Example 3.18 from my thesis: the forest F(\mathtt{Str}(\mathtt{Bool}))."><img src="https://happel.ai/posts/rattle-topos-of-trees/assets/thesis-forest-streams.png" class="img-fluid figure-img" alt="Example 3.18 from my thesis: the forest F(\mathtt{Str}(\mathtt{Bool}))."></a></p>
 <figcaption>Example 3.18 from my thesis: the forest <img src="https://latex.codecogs.com/png.latex?F(%5Cmathtt%7BStr%7D(%5Cmathtt%7BBool%7D))">.</figcaption>
 </figure>
 </div>
 <p>(For more interesting and fun constructions regarding M-types, terminal coalgebras of endofunctors and stratifications of self-referential type equations like in my thesis, look at the table on <a href="https://ncatlab.org/nlab/show/terminal+coalgebra+for+an+endofunctor">this nLab page</a>.)</p>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
-<p>I am very happy that my bachelor’s thesis topic turned out to be useful and so widely adopted! I was honestly just interested in topos theory, and the topos of trees seemed like one of the easiest non-trivial topics in that area. My initial idea was actually to go more into homotopy type theory (lol, crazy that this is actually also used as a base for AnTT/Rattle!), which I also did, but I ended up focusing more on the topos of trees.</p>
+<p>I am very happy that the topics related to my bachelor’s thesis turned out to be actually useful and so widely adopted! It honestly surprises me a lot that my “abstract nonsense” sees such massive usage. I was honestly just interested in topos theory, and the topos of trees seemed like one of the easiest non-trivial topics in that area. My initial idea was actually to go more into homotopy type theory (lol, crazy that this is actually also used as a base for AnTT/Rattle!), which I also did, but I ended up focusing more on the topos of trees.</p>
 <p>So, all in all, the bachelor’s thesis was fun to write and surprisingly relevant! Who would have thought? Not me!</p>
 
 
