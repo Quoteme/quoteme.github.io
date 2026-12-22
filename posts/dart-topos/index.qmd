@@ -1,0 +1,222 @@
+---
+title: Topos Theory and `null`
+subtitle: How the programming language Dart and null-safety makes for some tasty
+  topos theory (ttt)
+author: "Luca Leon Happel"
+date: "2026-12-22"
+categories:
+  - type theory
+  - programming
+  - topos theory
+---
+
+When programming in languages like Python, JavaScript or C++ it is usually
+frowned upon to write trivial expressions like:
+
+```python
+x : bool
+if (x == True):
+    print("== True is redudant here!")
+```
+
+`if`-statements only execute their body conditionally, based on the evaluation
+of their condition, if it is $\top$, which in Python is written `True`. The `==`
+operator may be given the following signature $\texttt{==}_A : A\times A\to\Omega$,
+where $\Omega$ is the set of truth values, i.e. in the topos $\text{Set}$ we
+have $\Omega \cong \text{Sub}(1) \cong \{\emptyset,\{\ast\}\} \cong
+\{\bot,\top\}$, but crucially we end up with `True == True = True` and 
+`False == True = False` making `. == True` redundant!
+
+Some languages like Dart however encourage the use of `== true`!
+For example _Dart_ does, because of null-safety. In Dart, all types are 
+_null-safe_ by default, meaning that they cannot be assigned the value `null`.
+We can extend a type `A` to be nullable by writing `A?`.
+As such, consider the following Dart code snippet:
+
+```dart
+void main() {
+  print(true == true);
+  print(null == true);
+  print(false == true);
+  bool? a = null;
+  if(a) {
+    print("test");
+  }
+}
+```
+This will not run with `dart run <filename.dart>` and instead throw the error:
+```bash
+➜ dart run test.dart
+test.dart:6:6: Error: A value of type 'bool?' can't be assigned to a variable of type 'bool'.
+  if(a) {
+     ^
+```
+We can however cast `bool?` to `bool` by writing `if(a == true)` or `if(a !=
+false)` instead! We then get:
+```bash
+➜ dart run test.dart
+true
+false
+false
+```
+This raises the question: most programming languages do not have null-safety, so
+the `bool` type indeed has terms `true`, `false` _and_ `null`! This `bool` type 
+should however intuitively be the subobject classifier $\Omega$.
+So, this begs the question: what happens if we extend some topos $\mathcal{E}$,
+say $\text{Set}$, to a new topos $\mathcal{E}'$ such that the new subobject classifier
+$\Omega'$ of $\mathcal{E}'$ is given by $\Omega' = \Omega \sqcup \text{null}$?
+
+::::{.callout-note collapse="true"}
+## Remember: what is a topos?
+
+Remember, a topos is a category $\mathcal{E}$ such that
+
+1. it has all _finite limits_. In particular a _terminal object_ $1$, i.e. an
+   object such that every $X$ admits a unique morphism $! : X \to 1$, and
+   _pullbacks_ (therefore also _equalizers_ and _products_)
+
+2. it is _cartesian closed_, i.e. for all objects $X, Y$ there is an
+   _exponential object_ $Y^X$ together with a natural bijection (commonly known
+   as [_currying_ or _exponential transposition_](https://ncatlab.org/nlab/show/currying))
+   $$
+   \text{Hom}_{\mathcal{E}}(Z \times X, Y) \cong \text{Hom}_{\mathcal{E}}(Z, Y^X)
+   $$
+
+3. it has a _subobject classifier_, i.e. an object $\Omega$ together with a
+   morphism $\top : 1 \to \Omega$ such that for every monomorphism
+   $m : A \rightarrowtail X$ there is a unique _characteristic morphism_
+   $\chi_A : X \to \Omega$ making
+   $$
+   \begin{CD}
+   A @>{m}>> X \\
+   @V{!}VV @VV{\chi_A}V \\
+   1 @>>{\top}> \Omega
+   \end{CD}
+   $$
+   a pullback square.
+::::
+
+Indeed, not much changes. We still require that there exists a
+morphism $\top : 1 \to \Omega'$ such that the diagram
+$$
+\begin{CD}
+A @>{m}>> X \\
+@V{!}VV @VV{\chi_A}V \\
+1' @>>{\top}> \Omega'
+\end{CD}
+$$
+commutes. We do need to require that this characteristic map is _unique_, which
+is not guaranteed, since currently we may postcompose it with
+$$
+s : \Omega' \to \Omega', \quad
+\bot \mapsto \text{null}, \quad
+\text{null} \mapsto \bot, \quad
+\top \mapsto \top.
+$$
+at least in $\text{Set}$.
+One idea would be to require that no such morphism $s$ can exist. However, then the
+question still remains: how should we know (in the case of $\text{Set}$) which
+elements of $A$ are mapped to $\text{null}$ and which are mapped to $\bot$?
+
+Well, let's look at what we have so far: We have a morphism 
+$m : A \rightarrowtail X$, a morphism $! : A \to 1'$ a morphism 
+$\top : 1' \to \Omega'$ and a morphism $\chi_A : X \to \Omega'$.
+We need to require that the fiber of $\chi_A$ over $\text{null}$ is somehow uniquely
+determined by either $m$ or $\top \circ !$.
+To avoid the previously mentioned problem, we can encode _null_ "elements" of
+$A$, by also changing $1'$ to $1' = 1 \sqcup \text{null}$, which still needs to
+be a terminal object in $\mathcal{E}'$. Implicitly this means, we can consider
+the fiber of $!$ over $\text{null}$ to be the set of _null elements_ of $A$.
+We also need for $m$ to respect the null elements of $A$, i.e. we require that
+$m$ maps the null elements of $A$ to the null elements of $X$, as otherwise
+$1'$ would not be a terminal object in $\mathcal{E}'$. This means, that each
+morphism $f:A\to B$ in $\mathcal{E}'$ must respect the null elements of $A$ and $B$.
+One idea would be to reformulate this by stating that $\mathcal{E}'$ is the
+[slice category](https://ncatlab.org/nlab/show/over+category)
+$\mathcal{E}' = \mathcal{E}/(1\sqcup\text{null})$, _but_ we will see why this
+does not work in a second.
+
+<!-- One answer is that we need to require that each $m$ is partitioned by $\chi_A$ into -->
+<!-- three disjoint sets $A_\bot$, $A_\text{null}$ and $A_\top$ such that -->
+<!-- $$ -->
+<!-- \chi_X(A_\bot) = \bot, \quad \chi_X(A_\text{null}) = \text{null}, \quad \chi_X(A_\top) = \top. -->
+<!-- $$ -->
+<!-- We can do this, by requiring that each object $A$ must keep track of its _null -->
+<!-- elements_, i.e. we require that  -->
+
+We now wish to investigate the subobjects a bit more. In $\text{Set}$, we can
+consider them like this:
+
+![The pullback $f^*U = f^{-1}(U)$ along $f$.](subobject-pullback.svg){#fig-subobject-pullback width=60% fig-alt="X drawn as an ellipse above Y, joined by a cylinder onto the image f(X) in Y. U is a hatched region in Y, and its preimage f*U is a hatched region in X."}
+
+where a subobject is indicated as a shaded region inside its supobject, and
+morphisms of supobjects $f : X \to Y$ induce morphisms on subobjects
+$f^*U \to U$.
+
+However, we now have designated "null elements". As previously our category had
+all finite limits, and by the
+[fundamental theorem of topos theory](https://ncatlab.org/nlab/show/fundamental+theorem+of+topos+theory)
+the slice category is again a topos, meaning it has all finite limits again, we
+can now split an object $X$ into its null-object part $X_\text{null}$, which is
+the fiber of $\text{null}$ under $! : X \to 1'$, and the non-null-object part
+$X_\text{not-null}$, which is the fiber of $1$ under $!$. This yields
+$$
+X \cong X_\text{null} \sqcup X_\text{not-null}.
+$$
+as coproducts for topoi are also stable under pullbacks.
+
+We can therefore indicate the subobject of $X$ in $\mathcal{E}$ corresponding to
+$X_\text{null}$ in red, and the subobject of $X$ in $\mathcal{E}$ corresponding
+to $X_\text{not-null}$ in white. This allows us to redraw the familiar subobject
+figure from before by adding a new red region to the lower and upper blobs,
+which must be respected by $f$ _and_ also must be respected by the inclusions
+$U \to Y$ and $f^*U \to X$:
+
+![The pullback $f^*U$ along $f$ in $\mathcal{E}'$, with the null parts $X_\text{null}$ and $Y_\text{null}$ in red.](subobject-pullback-null.svg){#fig-subobject-pullback-null width=60% fig-alt="The same figure with a red region in Y that cuts through f(X) and U, and the corresponding red region in X that cuts through f*U."}
+
+Notice however that a subobject $U \to Y$ must now specify _4_ different kinds
+of elements:
+
+- those not in $Y_\text{null}$ and not in $U$,
+- those in $Y_\text{null}$ but also in $U$,
+- those in $Y_\text{null}$ and not in $U$, and
+- those not in $Y_\text{null}$ but in $U$.
+
+This would require us to add a fourth truth value to $\Omega'$: instead of a
+single $\text{null}$, we need both $\top_\text{null}$ and $\bot_\text{null}$,
+recording whether a null element lies in $U$ or not. Hence
+$$
+\Omega' = \Omega \times 1' \cong \Omega \sqcup \Omega = \{\top, \bot, \top_\text{null}, \bot_\text{null}\},
+$$
+where the last equality holds for $\mathcal{E} = \text{Set}$. This is precisely
+the subobject classifier of the slice category $\mathcal{E}/1'$.
+
+To stay true to our original goal however (meaning only one `null` value),
+we have two choices: either a subobject must
+always include _all_ of the null values, or it must _not include any_ of the
+null values. We will decide on the former, in which case we need to change the
+graphic to this:
+
+![The pullback $f^*U$ along $f$, where $U$ includes all of $Y_\text{null}$, and hence $f^*U$ includes all of $X_\text{null}$.](subobject-pullback-all-null.svg){#fig-subobject-pullback-all-null width=60% fig-alt="The same figure, but now the hatched region U covers the whole red region of Y, and the hatched region f*U covers the whole red region of X."}
+
+The other option, which is to always exclude null values from subobjects, would
+then look like this:
+
+![The pullback $f^*U$ along $f$, where $U$ includes nothing of $Y_\text{null}$, and hence $f^*U$ includes nothing of $X_\text{null}$.](subobject-pullback-no-null.svg){#fig-subobject-pullback-no-null width=60% fig-alt="The same figure, but now the hatched region U stops at the red region of Y, and the hatched region f*U stops at the red region of X."}
+
+Dart decided not to pick either of these options, and each time null values must
+be reduced to booleans for `if`-statements. Other languages like JavaScript
+however treat null values as _falsy_, meaning that they pick the second option,
+as seen in @fig-subobject-pullback-no-null.
+
+## Conclusion
+
+As we have seen, we can add _null_ to a topos. In $\text{Set}$ this means that a
+sentence can either be _true_, _false_ or _null_, and by extension we can
+consider
+$$
+U = \{y : Y \mid \phi(y)\},
+$$
+for which we can choose if this should contain _all_ of the null values or
+_none_ of the null values, because $\phi$ can be considered under the
+Mitchell–Bénabou language as a morphism $\phi : Y \to \Omega'$.
