@@ -657,6 +657,14 @@ Figure&nbsp;4: The pullback <span class="math inline">\(f^*U\)</span> along <spa
 <p>As we have seen, we can add <em>null</em> to a topos. In <span class="math inline">\(\text{Set}\)</span> this means that for an element <span class="math inline">\(y : Y\)</span>, a formula <span class="math inline">\(\phi(y)\)</span> can either be <em>true</em>, <em>false</em> or <em>null</em>, where it is <em>null</em> exactly if <span class="math inline">\(y\)</span> is a null element. By extension we can consider <span class="math display">\[
 U = \{y : Y \mid \phi(y)\},
 \]</span> where <span class="math inline">\(\phi\)</span> can be considered under the Mitchell–Bénabou language as a morphism <span class="math inline">\(\phi : Y \to \Omega'\)</span>. We can then choose if <span class="math inline">\(U\)</span> should contain <em>all</em> of the null values, i.e.&nbsp;<span class="math inline">\(U = \phi^{-1}(\{\top, \text{null}\})\)</span>, or <em>none</em> of the null values, i.e.&nbsp;<span class="math inline">\(U = \phi^{-1}(\{\top\})\)</span>.</p>
+<p>Notice: This choice between including or excluding null values for subobjects is exactly the choice the dart developer team had and they decided that <code>null</code> should <em>not</em> be a truthy value, i.e.&nbsp;they decided that</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode dart code-with-copy"><code class="sourceCode dart"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">bool</span> a <span class="op">=</span> <span class="cn">null</span>;</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(a) <span class="op">{</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  print(<span class="st">"a is true"</span>);          <span class="co">// doesn't run</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  print(<span class="st">"a is false or null"</span>); <span class="co">// does run</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>while the alternative would also have been a valid choice, which I know of no programming language that has made this choice.</p>
 
 
 </section>

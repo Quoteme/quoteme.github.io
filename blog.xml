@@ -221,6 +221,44 @@ Figure&nbsp;4: The pullback <img src="https://latex.codecogs.com/png.latex?f%5E*
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
 <p>As we have seen, we can add <em>null</em> to a topos. In <img src="https://latex.codecogs.com/png.latex?%5Ctext%7BSet%7D"> this means that for an element <img src="https://latex.codecogs.com/png.latex?y%20:%20Y">, a formula <img src="https://latex.codecogs.com/png.latex?%5Cphi(y)"> can either be <em>true</em>, <em>false</em> or <em>null</em>, where it is <em>null</em> exactly if <img src="https://latex.codecogs.com/png.latex?y"> is a null element. By extension we can consider <img src="https://latex.codecogs.com/png.latex?%0AU%20=%20%5C%7By%20:%20Y%20%5Cmid%20%5Cphi(y)%5C%7D,%0A"> where <img src="https://latex.codecogs.com/png.latex?%5Cphi"> can be considered under the Mitchell–Bénabou language as a morphism <img src="https://latex.codecogs.com/png.latex?%5Cphi%20:%20Y%20%5Cto%20%5COmega'">. We can then choose if <img src="https://latex.codecogs.com/png.latex?U"> should contain <em>all</em> of the null values, i.e.&nbsp;<img src="https://latex.codecogs.com/png.latex?U%20=%20%5Cphi%5E%7B-1%7D(%5C%7B%5Ctop,%20%5Ctext%7Bnull%7D%5C%7D)">, or <em>none</em> of the null values, i.e.&nbsp;<img src="https://latex.codecogs.com/png.latex?U%20=%20%5Cphi%5E%7B-1%7D(%5C%7B%5Ctop%5C%7D)">.</p>
+<p>Notice: This choice between including or excluding null values for subobjects is exactly the choice the dart developer team had and they decided that <code>null</code> should <em>not</em> be a truthy value, i.e.&nbsp;they decided that</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode dart code-with-copy"><code class="sourceCode dart"><span id="cb5-1"><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">const</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">bool</span> a <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">null</span>;</span>
+<span id="cb5-2"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span>(a) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">{</span></span>
+<span id="cb5-3">  print(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"a is true"</span>);          <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">// doesn't run</span></span>
+<span id="cb5-4"><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">}</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">else</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">{</span></span>
+<span id="cb5-5">  print(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"a is false or null"</span>); <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">// does run</span></span>
+<span id="cb5-6"><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">}</span></span></code></pre></div></div>
+<p>while the alternative would also have been a valid choice, which I know of no programming language that has made this choice.</p>
 
 
 </section>
