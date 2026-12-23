@@ -8,6 +8,8 @@ categories:
   - type theory
   - programming
   - topos theory
+  - category theory
+  - english
 abstract: |
   We can consider subsets $\{y:Y\mid \phi(y)\}$ of a set $Y$ for a formula
   $\phi(y)$. These formulas can in set theory be understood by assigning truth
