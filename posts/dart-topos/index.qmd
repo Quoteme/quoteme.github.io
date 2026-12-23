@@ -1,5 +1,5 @@
 ---
-title: Topos Theory and `null`
+title: Subobjects and `null`
 subtitle: How the programming language Dart and null-safety makes for some tasty
   topos theory (ttt)
 author: "Luca Leon Happel"
@@ -8,7 +8,19 @@ categories:
   - type theory
   - programming
   - topos theory
+abstract: |
+  We can consider subsets $\{y:Y\mid \phi(y)\}$ of a set $Y$ for a formula
+  $\phi(y)$. These formulas can in set theory be understood by assigning truth
+  values $\top$ and $\bot$ to each element $y:Y$, or analogously a subset can be 
+  understood as a characteristic function $\chi_U : Y \to \Omega$, where $\Omega$
+  is the set of truth values $\{\top,\bot\} \cong \texttt{Bool}$. Some programming languages
+  have a third term inhabiting the $\texttt{Bool}$ type, called `null`.
+  How does this common idea change the fundamentals of interpreting formulae and
+  subobjects?
+image: "thumbnail.png"
 ---
+
+## Introduction
 
 When programming in languages like Python, JavaScript or C++ it is usually
 frowned upon to write trivial expressions like:
@@ -24,11 +36,11 @@ of their condition, if it is $\top$, which in Python is written `True`. The `==`
 operator may be given the following signature $\texttt{==}_A : A\times A\to\Omega$,
 where $\Omega$ is the set of truth values, i.e. in the topos $\text{Set}$ we
 have $\Omega \cong \text{Sub}(1) \cong \{\emptyset,\{\ast\}\} \cong
-\{\bot,\top\}$, but crucially we end up with `True == True = True` and 
-`False == True = False` making `. == True` redundant!
+\{\bot,\top\}$, but crucially we end up with `True == True => True` and 
+`False == True => False` making `. == True` redundant!
 
-Some languages like Dart however encourage the use of `== true`!
-For example _Dart_ does, because of null-safety. In Dart, all types are 
+Some languages like Dart however encourage the use of `== true`, because of
+null-safety. In Dart, all types are 
 _null-safe_ by default, meaning that they cannot be assigned the value `null`.
 We can extend a type `A` to be nullable by writing `A?`.
 As such, consider the following Dart code snippet:
@@ -51,8 +63,9 @@ test.dart:6:6: Error: A value of type 'bool?' can't be assigned to a variable of
   if(a) {
      ^
 ```
-We can however cast `bool?` to `bool` by writing `if(a == true)` or `if(a !=
-false)` instead! We then get:
+We can however cast `bool?` to `bool` by writing `if(a == true)`, which treats
+`null` as `false`, or `if(a != false)`, which treats `null` as `true`! With
+`if(a == true)` we then get:
 ```bash
 ➜ dart run test.dart
 true
@@ -65,6 +78,8 @@ should however intuitively be the subobject classifier $\Omega$.
 So, this begs the question: what happens if we extend some topos $\mathcal{E}$,
 say $\text{Set}$, to a new topos $\mathcal{E}'$ such that the new subobject classifier
 $\Omega'$ of $\mathcal{E}'$ is given by $\Omega' = \Omega \sqcup \text{null}$?
+
+## Initial idea
 
 ::::{.callout-note collapse="true"}
 ## Remember: what is a topos?
@@ -102,10 +117,10 @@ $$
 \begin{CD}
 A @>{m}>> X \\
 @V{!}VV @VV{\chi_A}V \\
-1' @>>{\top}> \Omega'
+1 @>>{\top}> \Omega'
 \end{CD}
 $$
-commutes. We do need to require that this characteristic map is _unique_, which
+is a pullback square. We do need to require that this characteristic map is _unique_, which
 is not guaranteed, since currently we may postcompose it with
 $$
 s : \Omega' \to \Omega', \quad
@@ -116,17 +131,20 @@ $$
 at least in $\text{Set}$.
 One idea would be to require that no such morphism $s$ can exist. However, then the
 question still remains: how should we know (in the case of $\text{Set}$) which
-elements of $A$ are mapped to $\text{null}$ and which are mapped to $\bot$?
+elements of $X$ outside of $A$ are mapped to $\text{null}$ and which are mapped
+to $\bot$?
 
 Well, let's look at what we have so far: We have a morphism 
-$m : A \rightarrowtail X$, a morphism $! : A \to 1'$ a morphism 
-$\top : 1' \to \Omega'$ and a morphism $\chi_A : X \to \Omega'$.
+$m : A \rightarrowtail X$, a morphism $! : A \to 1$, a morphism 
+$\top : 1 \to \Omega'$ and a morphism $\chi_A : X \to \Omega'$.
 We need to require that the fiber of $\chi_A$ over $\text{null}$ is somehow uniquely
-determined by either $m$ or $\top \circ !$.
-To avoid the previously mentioned problem, we can encode _null_ "elements" of
-$A$, by also changing $1'$ to $1' = 1 \sqcup \text{null}$, which still needs to
-be a terminal object in $\mathcal{E}'$. Implicitly this means, we can consider
-the fiber of $!$ over $\text{null}$ to be the set of _null elements_ of $A$.
+determined. However, neither $m$ nor $\top \circ !$ can do this, as they do not
+tell us anything about the elements of $X$ outside of $A$.
+To avoid this problem, we can encode _null_ "elements" of every object $X$, by
+also changing $1$ to $1' = 1 \sqcup \text{null}$, which needs to be a terminal
+object in $\mathcal{E}'$. Implicitly this means, we can consider the fiber of
+$! : X \to 1'$ over $\text{null}$ to be the set of _null elements_ of $X$, and
+$\chi_A$ must map exactly these to the null values of $\Omega'$.
 We also need for $m$ to respect the null elements of $A$, i.e. we require that
 $m$ maps the null elements of $A$ to the null elements of $X$, as otherwise
 $1'$ would not be a terminal object in $\mathcal{E}'$. This means, that each
@@ -166,13 +184,13 @@ $$
 as coproducts for topoi are also stable under pullbacks.
 
 We can therefore indicate the subobject of $X$ in $\mathcal{E}$ corresponding to
-$X_\text{null}$ in red, and the subobject of $X$ in $\mathcal{E}$ corresponding
-to $X_\text{not-null}$ in white. This allows us to redraw the familiar subobject
-figure from before by adding a new red region to the lower and upper blobs,
+$X_\text{null}$ by filling it with question marks, and the subobject of $X$ in $\mathcal{E}$ corresponding
+to $X_\text{not-null}$ by leaving it blank. This allows us to redraw the familiar subobject
+figure from before by adding a new region of question marks to the lower and upper blobs,
 which must be respected by $f$ _and_ also must be respected by the inclusions
 $U \to Y$ and $f^*U \to X$:
 
-![The pullback $f^*U$ along $f$ in $\mathcal{E}'$, with the null parts $X_\text{null}$ and $Y_\text{null}$ in red.](subobject-pullback-null.svg){#fig-subobject-pullback-null width=60% fig-alt="The same figure with a red region in Y that cuts through f(X) and U, and the corresponding red region in X that cuts through f*U."}
+![The pullback $f^*U$ along $f$ in $\mathcal{E}'$, with the null parts $X_\text{null}$ and $Y_\text{null}$ filled with question marks.](subobject-pullback-null.svg){#fig-subobject-pullback-null width=60% fig-alt="The same figure with a region of question marks in Y that cuts through f(X) and U, and the corresponding region of question marks in X that cuts through f*U."}
 
 Notice however that a subobject $U \to Y$ must now specify _4_ different kinds
 of elements:
@@ -191,18 +209,20 @@ $$
 where the last equality holds for $\mathcal{E} = \text{Set}$. This is precisely
 the subobject classifier of the slice category $\mathcal{E}/1'$.
 
+## Final construction
+
 To stay true to our original goal however (meaning only one `null` value),
 we have two choices: either a subobject must
 always include _all_ of the null values, or it must _not include any_ of the
 null values. We will decide on the former, in which case we need to change the
 graphic to this:
 
-![The pullback $f^*U$ along $f$, where $U$ includes all of $Y_\text{null}$, and hence $f^*U$ includes all of $X_\text{null}$.](subobject-pullback-all-null.svg){#fig-subobject-pullback-all-null width=60% fig-alt="The same figure, but now the hatched region U covers the whole red region of Y, and the hatched region f*U covers the whole red region of X."}
+![The pullback $f^*U$ along $f$, where $U$ includes all of $Y_\text{null}$, and hence $f^*U$ includes all of $X_\text{null}$.](subobject-pullback-all-null.svg){#fig-subobject-pullback-all-null width=60% fig-alt="The same figure, but now the hatched region U covers the whole question mark region of Y, and the hatched region f*U covers the whole question mark region of X."}
 
 The other option, which is to always exclude null values from subobjects, would
 then look like this:
 
-![The pullback $f^*U$ along $f$, where $U$ includes nothing of $Y_\text{null}$, and hence $f^*U$ includes nothing of $X_\text{null}$.](subobject-pullback-no-null.svg){#fig-subobject-pullback-no-null width=60% fig-alt="The same figure, but now the hatched region U stops at the red region of Y, and the hatched region f*U stops at the red region of X."}
+![The pullback $f^*U$ along $f$, where $U$ includes nothing of $Y_\text{null}$, and hence $f^*U$ includes nothing of $X_\text{null}$.](subobject-pullback-no-null.svg){#fig-subobject-pullback-no-null width=60% fig-alt="The same figure, but now the hatched region U stops at the question mark region of Y, and the hatched region f*U stops at the question mark region of X."}
 
 Dart decided not to pick either of these options, and each time null values must
 be reduced to booleans for `if`-statements. Other languages like JavaScript
@@ -211,12 +231,13 @@ as seen in @fig-subobject-pullback-no-null.
 
 ## Conclusion
 
-As we have seen, we can add _null_ to a topos. In $\text{Set}$ this means that a
-sentence can either be _true_, _false_ or _null_, and by extension we can
-consider
+As we have seen, we can add _null_ to a topos. In $\text{Set}$ this means that for
+an element $y : Y$, a formula $\phi(y)$ can either be _true_, _false_ or _null_,
+where it is _null_ exactly if $y$ is a null element. By extension we can consider
 $$
 U = \{y : Y \mid \phi(y)\},
 $$
-for which we can choose if this should contain _all_ of the null values or
-_none_ of the null values, because $\phi$ can be considered under the
-Mitchell–Bénabou language as a morphism $\phi : Y \to \Omega'$.
+where $\phi$ can be considered under the Mitchell–Bénabou language as a morphism
+$\phi : Y \to \Omega'$. We can then choose if $U$ should contain _all_ of the null
+values, i.e. $U = \phi^{-1}(\{\top, \text{null}\})$, or _none_ of the null values,
+i.e. $U = \phi^{-1}(\{\top\})$.

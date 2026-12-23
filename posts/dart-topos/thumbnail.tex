@@ -1,0 +1,58 @@
+% Source of thumbnail.png (1200x630): the three ways to treat null in a subobject U.
+%   pdflatex thumbnail.tex
+%   pdftocairo -png -singlefile -scale-to-x 1200 -scale-to-y 630 thumbnail.pdf thumbnail
+\documentclass[tikz]{standalone}
+\usepackage{mathpazo, amsmath}
+% U is shaded instead of hatched, which stays recognisable at a small size.
+\tikzset{shade U/.style={fill=black!30}}
+\newcommand{\nullcurve}{(-3.2,-0.3) .. controls (-1.2,0.12) and (0.6,-0.3) .. (3.2,0.12)}
+\newcommand{\nullregion}{\nullcurve -- (3.2,-1.2) -- (-3.2,-1.2) -- cycle}
+\newcommand{\nonnullregion}{\nullcurve -- (3.2,1.2) -- (-3.2,1.2) -- cycle}
+\newcommand{\U}{(1.3,-0.1) ellipse [x radius=1, y radius=0.4]}
+% Question marks on the null part.
+\newcommand{\tilenull}{%
+  \begin{scope}
+    \clip \nullregion;
+    \foreach \j in {0,...,3}
+      \foreach \i in {-7,...,7}
+        \node[inner sep=0pt, scale=1.6, font=\bfseries]
+          at ({0.48*\i+0.24*mod(\j,2)},{-0.2-0.27*\j}) {?};
+  \end{scope}}
+% U, and the null part marked on top of it. #1 is some, all or none.
+\newcommand{\blob}[1]{%
+  \csname U#1\endcsname
+  \tilenull
+  \csname Uline#1\endcsname
+  \draw[line width=1.6pt] \nullcurve;}
+\newcommand{\Usome}{\filldraw[shade U, line width=1.6pt] \U;}
+\newcommand{\Unone}{\begin{scope}\clip \nonnullregion; \filldraw[shade U, line width=1.6pt] \U;\end{scope}}
+\newcommand{\Uall}{\Unone \fill[shade U] \nullregion;}
+\newcommand{\Ulinesome}{\draw[line width=1.6pt] \U;}
+\newcommand{\hatpicture}[2]{%
+  \begin{scope}[shift={(#1,3.45)}, yscale=1.85]
+    \begin{scope}
+      \clip (0,0) ellipse [x radius=3, y radius=0.9];
+      \blob{#2}
+    \end{scope}
+    \draw[line width=2.4pt] (0,0) ellipse [x radius=3, y radius=0.9];
+    \draw[line width=1.6pt] (-0.3,0.05) ellipse [x radius=1.4, y radius=0.4];
+    \draw[line width=2.4pt] (-1.6,3) -- (-1.7,0.05) (1.6,3) -- (1.1,0.05);
+    \begin{scope}
+      \clip (0,3) ellipse [x radius=1.6, y radius=0.45];
+      % the affine map taking f(X) to X, so this is exactly the preimage
+      \begin{scope}[cm={1.142857,0,0,1.125,(0.342857,2.94375)}]
+        \blob{#2}
+      \end{scope}
+    \end{scope}
+    \draw[line width=2.4pt] (0,3) ellipse [x radius=1.6, y radius=0.45];
+  \end{scope}
+  \node[scale=3.6, anchor=base] at (#1,0.4) {#2};}
+\begin{document}
+\begin{tikzpicture}
+  \useasboundingbox (0,0) rectangle (20,10.5);
+  \fill[white] (0,0) rectangle (20,10.5);
+  \hatpicture{3.5}{some}
+  \hatpicture{10}{all}
+  \hatpicture{16.5}{none}
+\end{tikzpicture}
+\end{document}

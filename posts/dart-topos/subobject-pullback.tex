@@ -12,11 +12,20 @@
 \newif\ifnull
 \newif\ifall % U contains all of Y_null
 \newif\ifnone % U contains nothing of Y_null
-\definecolor{nullred}{RGB}{255,150,150}
 % Everything in Y below this curve is null.
 \newcommand{\nullregion}{(-3.2,-0.3) .. controls (-1.2,0.12) and (0.6,-0.3) .. (3.2,0.12) -- (3.2,-1.2) -- (-3.2,-1.2) -- cycle}
 \newcommand{\nullcurve}{(-3.2,-0.3) .. controls (-1.2,0.12) and (0.6,-0.3) .. (3.2,0.12)}
 \newcommand{\nonnullregion}{(-3.2,-0.3) .. controls (-1.2,0.12) and (0.6,-0.3) .. (3.2,0.12) -- (3.2,1.2) -- (-3.2,1.2) -- cycle}
+% Tile the null region with question marks. The white discs keep them readable on
+% top of the hatching of U.
+\newcommand{\tilenull}{%
+  \begin{scope}
+    \clip \nullregion;
+    \foreach \j in {0,...,4}
+      \foreach \i in {-10,...,10}
+        \node[circle, fill=white, inner sep=0.2pt, font=\bfseries\scriptsize]
+          at ({0.32*\i+0.16*mod(\j,2)},{-0.17-0.24*\j}) {?};
+  \end{scope}}
 % Fill U with the pattern #1. If U contains Y_null, it is the union of the
 % ellipse above the curve and everything below the curve.
 \newcommand{\fillU}[1]{%
@@ -43,14 +52,6 @@
   % white background, so that the figure stays readable in dark mode
   \fill[white] (-4.1,-1.7) rectangle (4.2,4.1);
   \fill[white] (0,0) ellipse [x radius=3, y radius=0.9];
-  \ifnull
-    \begin{scope}
-      \clip (0,0) ellipse [x radius=3, y radius=0.9];
-      \fill[nullred] \nullregion;
-      \draw[red!75!black] \nullcurve;
-    \end{scope}
-  \fi
-  \draw[thick] (0,0) ellipse [x radius=3, y radius=0.9];
   % U, cross-hatched where it meets f(X)
   \begin{scope}
     \clip (0,0) ellipse [x radius=3, y radius=0.9];
@@ -60,6 +61,14 @@
     \clip (-0.3,0.05) ellipse [x radius=1.4, y radius=0.4];
     \fillU{crosshatch}
   \end{scope}
+  \ifnull
+    \begin{scope}
+      \clip (0,0) ellipse [x radius=3, y radius=0.9];
+      \tilenull
+      \draw \nullcurve;
+    \end{scope}
+  \fi
+  \draw[thick] (0,0) ellipse [x radius=3, y radius=0.9];
   \draw (-0.3,0.05) ellipse [x radius=1.4, y radius=0.4];
   \drawU
   % the cylinder from X down onto f(X)
@@ -70,15 +79,10 @@
   \fill[white] (0,3) ellipse [x radius=1.6, y radius=0.45];
   \begin{scope}
     \clip (0,3) ellipse [x radius=1.6, y radius=0.45];
-    \ifnull
-      % the affine map taking f(X) to X, so this is exactly f^{-1}(Y_null)
-      \begin{scope}[cm={1.142857,0,0,1.125,(0.342857,2.94375)}]
-        \fill[nullred] \nullregion;
-        \draw[red!75!black] \nullcurve;
-      \end{scope}
-    \fi
+    % the affine map taking f(X) to X, so this is exactly the preimage
     \begin{scope}[cm={1.142857,0,0,1.125,(0.342857,2.94375)}]
       \fillU{crosshatch}
+      \ifnull \tilenull \draw \nullcurve; \fi
       \drawU
     \end{scope}
   \end{scope}
@@ -93,10 +97,10 @@
   \draw[->] (fX) -- (-1.2,0.3);
   \draw[->] (3.6,2.8) -- node[right] {$f$} (3.6,0.4);
   \ifnull
-    \node[red!75!black] (Xn) at (-2.6,2.2) {$X_{\text{null}}$};
-    \draw[->, red!75!black] (Xn) -- (-0.7,2.78);
-    \node[red!75!black] (Yn) at (-2.7,-1.25) {$Y_{\text{null}}$};
-    \draw[->, red!75!black] (Yn) -- (-1.5,-0.5);
+    \node (Xn) at (-2.6,2.2) {$X_{\text{null}}$};
+    \draw[->] (Xn) -- (-0.7,2.78);
+    \node (Yn) at (-2.7,-1.25) {$Y_{\text{null}}$};
+    \draw[->] (Yn) -- (-1.5,-0.5);
   \fi
 \end{tikzpicture}}
 \begin{document}
