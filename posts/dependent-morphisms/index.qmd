@@ -1,0 +1,79 @@
+---
+title: Dependent morphisms?
+subtitle: Dependent type theoryand their categorical semantics
+author: "Luca Leon Happel"
+date: "2026-12-22"
+categories:
+  - dependent type theory
+  - type theory
+  - category theory
+  - topos theory
+draft: true
+---
+
+Dependent type theory is real neato, as most programmers probably know(?).
+The gist of it is the following:
+Assume you work with lists like in this python code snippet:
+
+```python
+a = [1, 2, 3]
+print(a[0]) # prints 1
+```
+
+This works well enough, until your code becomes more complex. Assume now, you
+for some reason `a` changes just a little bit:
+
+```python
+a = []
+print(a[0]) # IndexError: list index out of range
+```
+
+And suddently, we have a bug. An extremely _hard to spot_ and _debug_ bug.
+A primitive solution would be to check the python code for various possible
+values of `a`, which is a surprisingly common method employed even by many
+professional programmers and scientists! (See _fuzzy testing_ for example.)
+My preferred solution is to use type theory to prevent such bugs. Specifically,
+we wish to use dependent types to encode the length of the list in its type.
+
+Assume that `a` is then of type `a : List(n)` for some natural number `n : Nat`.
+We can now define a function `index : (n : Nat) -> List(n) -> Fin(n) -> A` which
+takes a natural number `n`, a list of length `n`, and an index of type `Fin(n)`
+(which is a type that represents the finite set of numbers from `0` to `n-1`).
+This way, we can ensure that we never try to access an index that is out of
+bounds, as the type system will enforce that the index is valid for the given
+list length.
+This is indeed how Lean4 for example does it!
+
+More importantly, by using dependent types we encode richer structure in the
+signature of functions. Indeed, projects like [Hoogle](https://hoogle.haskell.org/) and 
+[Loogle](https://loogle.lean-lang.org/) work in this manner: Specify on the
+signature of a function/value and get a list of possible implementations of it!
+
+Indeed, in most Haskell/Lean4 source code it is sufficient to only know the
+signature of a function to already have a rough but surprisingly accurate idea
+of what the function does. Such effects (see the hint here? :D) are even more
+prominent when combined with more advanced type theory features like monads and
+so on. See this signature for example, which, without any implementation,
+already tells us what it most likely does:
+
+```haskell
+update :: (a -> a) -> State s a -> State s a
+```
+
+## Lifting dependent types to category theory
+
+Category theory is a branch of mathematics which I like to compare to eating
+vegetables: Although it can often be abstract and possibly even boring, it is
+nontheless very good for your future understanding to consume it regularly.
+
+In category theory we mostly specifiy categories and morphisms between them. An
+example is $\mathbf{Set}$, the category of sets and functions between them. We
+may write things like $f : A \to B$ to denote a morphism $f$ from object $A$ to
+object $B$, which can then encode a function like $f(x) = x + 1$ if $A = B =
+\mathbb{N}$ for example.
+
+We now wish to have "families of morphisms" and "families of objects" akin to
+dependent types and functions between dependent types. I very often had this
+problem when working with mathematics, that I simply wished to encode such
+dependent typing for morphisms, but I did not know how to do it. A simple
+example would be to encode a morphism $\text{ray}$
