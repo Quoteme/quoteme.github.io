@@ -241,3 +241,17 @@ where $\phi$ can be considered under the Mitchell–Bénabou language as a morph
 $\phi : Y \to \Omega'$. We can then choose if $U$ should contain _all_ of the null
 values, i.e. $U = \phi^{-1}(\{\top, \text{null}\})$, or _none_ of the null values,
 i.e. $U = \phi^{-1}(\{\top\})$.
+
+Notice: This choice between including or excluding null values for subobjects 
+is exactly the choice the dart developer team had and they decided that `null`
+should _not_ be a truthy value, i.e. they decided that
+```dart
+const bool a = null;
+if(a) {
+  print("a is true");          // doesn't run
+} else {
+  print("a is false or null"); // does run
+}
+```
+while the alternative would also have been a valid choice, which I know of no
+programming language that has made this choice.
