@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Luca Leon Happel">
+<meta name="dcterms.date" content="2026-12-22">
+
+<title>Subobjects and null – happel.ai</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../favicon.png" rel="icon" type="image/png">
+<script src="../../site_libs/cookie-consent/cookie-consent.js"></script>
+<link href="../../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-highlight-style-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-highlight-style-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-highlight-style-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-6b73b04b20d3b913e35458fcd98e8bbe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-c87ac9b12bd57b45673855c2bf2188ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-6b73b04b20d3b913e35458fcd98e8bbe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+<script type="text/javascript" charset="UTF-8">
+document.addEventListener('DOMContentLoaded', function () {
+cookieconsent.run({
+  "notice_banner_type":"simple",
+  "consent_type":"express",
+  "palette":"light",
+  "language":"en",
+  "page_load_consent_levels":["strictly-necessary"],
+  "notice_banner_reject_button_hide":false,
+  "preferences_center_close_button_hide":false,
+  "website_name":"",
+"website_privacy_policy_url":"/datenschutz.html"
+  ,
+"language":"en"
+  });
+});
+</script> 
+  
+<meta property="og:title" content="Subobjects and null – happel.ai">
+<meta property="og:description" content="How the programming language Dart and null-safety makes for some tasty topos theory (ttt)">
+<meta property="og:image" content="https://happel.ai/posts/dart-topos/thumbnail.png">
+<meta property="og:site_name" content="happel.ai">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="Subobjects and null – happel.ai">
+<meta name="twitter:description" content="How the programming language Dart and null-safety makes for some tasty topos theory (ttt)">
+<meta name="twitter:image" content="https://happel.ai/posts/dart-topos/thumbnail.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image-height" content="630">
+<meta name="twitter:image-width" content="1200">
+<link rel="canonical" href="https://happel.ai/posts/dart-topos/">
+<meta name="description" content="How the programming language Dart and null-safety makes for some tasty topos theory (ttt)">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Subobjects and null", "url": "https://happel.ai/posts/dart-topos/", "mainEntityOfPage": "https://happel.ai/posts/dart-topos/", "author": {"@id": "https://happel.ai/#luca", "@type": "Person", "name": "Luca Leon Happel", "url": "https://happel.ai/"}, "publisher": {"@id": "https://happel.ai/#luca", "@type": "Person", "name": "Luca Leon Happel", "url": "https://happel.ai/"}, "inLanguage": "en", "isPartOf": {"@type": "Blog", "@id": "https://happel.ai/blog.html#blog", "name": "happel.ai Blog", "url": "https://happel.ai/blog.html"}, "description": "How the programming language Dart and null-safety makes for some tasty topos theory (ttt)", "datePublished": "2026-12-22", "image": "https://happel.ai/posts/dart-topos/thumbnail.png", "keywords": ["type theory", "programming", "topos theory"], "about": [{"@type": "Thing", "name": "type theory"}, {"@type": "Thing", "name": "programming"}, {"@type": "Thing", "name": "topos theory"}]}</script>
+</head><body class="nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script><div style="display: none;">
+    $$
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\C}{\mathbb{C}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\ZZ}{\ooalign{Z\cr\hidewidth\kern0.1em\raisebox{-0.5ex}{Z}\hidewidth\cr}}
+    \newcommand{\colim}{\text{colim}}
+    \newcommand{\weaktopo}{\tau_\text{weak}}
+    \newcommand{\strongtopo}{\tau_\text{strong}}
+    \newcommand{\normtopo}{\tau_\text{norm}}
+    \newcommand{\green}[1]{\textcolor{ForestGreen}{#1}}
+    \newcommand{\red}[1]{\textcolor{red}{#1}}
+    \newcommand{\blue}[1]{\textcolor{blue}{#1}}
+    \newcommand{\orange}[1]{\textcolor{orange}{#1}}
+    \newcommand{\tr}{\text{tr}}
+    \newcommand{\id}{\text{id}}
+    \newcommand{\im}{\text{im}\&gt;}
+    \newcommand{\res}{\text{res}}
+    \newcommand{\TopTwo}{\underline{\text{Top}^{(2)}}}
+    \newcommand{\CW}[1]{\underline{#1\text{-CW}}}
+    \newcommand{\llbracket}{\mathopen{[\![}}
+    \newcommand{\rrbracket}{\mathclose{]\!]}}
+    % specific for this document
+    \newcommand{\cellOne}{\textcolor{green}{1}}
+    \newcommand{\cellTwo}{\textcolor{red}{2}}
+    \newcommand{\cellThree}{\textcolor{brown}{3}}
+    \newcommand{\cellFour}{\textcolor{YellowOrange}{4}}
+    $$
+</div>
+<!--
+Google Analytics, gated by Quarto's cookie-consent banner (see _quarto.yml).
+Quarto's built-in `google-analytics` option loads gtag.js unconditionally
+(only the config call is gated), which already sends the visitor's IP to
+Google before consent. Here the loader itself runs only after opt-in.
+-->
+<script type="text/plain" cookie-consent="tracking">
+(function () {
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=G-TS8KXZ05HZ";
+  document.head.appendChild(s);
+})();
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-TS8KXZ05HZ');
+</script>
+<script>
+// The stock banner text mentions personalised ads; we only use analytics.
+document.addEventListener("DOMContentLoaded", function () {
+  setTimeout(function () {
+    var de = document.documentElement.lang === "de";
+    var text = document.querySelector(".cc-nb-text");
+    if (text) text.textContent = de
+      ? "Mit Ihrer Zustimmung nutzen wir Google Analytics, um auszuwerten, wie diese Website genutzt wird. Dabei werden Cookies gesetzt und Daten an Google (ggf. in die USA) übermittelt. Ohne Zustimmung werden keine Analyse-Cookies gesetzt. Sie können Ihre Auswahl jederzeit über „Cookie-Einstellungen“ im Fußbereich ändern."
+      : "With your consent we use Google Analytics to measure how this website is used. This sets cookies and transfers data to Google (possibly to the USA). Without consent no analytics cookies are set. You can change your choice at any time via “Cookie Preferences” in the footer.";
+    var prefs = document.getElementById("open_preferences_center");
+    if (prefs && de) prefs.textContent = "Cookie-Einstellungen";
+  }, 0);
+});
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+
+
+
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-md " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../assets/happel-ai-logo.svg" alt="happel.ai" class="navbar-logo light-content">
+    <img src="../../assets/happel-ai-logo-dark.svg" alt="happel.ai" class="navbar-logo dark-content">
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../shop/index.html#services"> <i class="bi bi-shop" role="img">
+</i> 
+<span class="menu-text">Shop</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../blog.html"> <i class="bi bi-journal-text" role="img">
+</i> 
+<span class="menu-text">Blog</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools tools-wide">
+    <a href="https://github.com/Quoteme/" title="" class="quarto-navigation-tool px-1" aria-label="GitHub"><i class="bi bi-github"></i></a>
+    <a href="https://www.linkedin.com/in/lucahappel/" title="" class="quarto-navigation-tool px-1" aria-label="Linkedin"><i class="bi bi-linkedin"></i></a>
+    <a href="https://www.instagram.com/lucaleonhappel/" title="" class="quarto-navigation-tool px-1" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+    <a href="https://www.reddit.com/user/lalelul" title="" class="quarto-navigation-tool px-1" aria-label="Reddit"><i class="bi bi-reddit"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Subobjects and <code>null</code></h1>
+            <p class="subtitle lead">How the programming language Dart and null-safety makes for some tasty topos theory (ttt)</p>
+                                <div class="quarto-categories">
+                <div class="quarto-category">type theory</div>
+                <div class="quarto-category">programming</div>
+                <div class="quarto-category">topos theory</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Luca Leon Happel </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 22, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  <div>
+    <div class="abstract">
+      <div class="block-title">Abstract</div>
+      <p>We can consider subsets <span class="math inline">\(\{y:Y\mid \phi(y)\}\)</span> of a set <span class="math inline">\(Y\)</span> for a formula <span class="math inline">\(\phi(y)\)</span>. These formulas can in set theory be understood by assigning truth values <span class="math inline">\(\top\)</span> and <span class="math inline">\(\bot\)</span> to each element <span class="math inline">\(y:Y\)</span>, or analogously a subset can be understood as a characteristic function <span class="math inline">\(\chi_U : Y \to \Omega\)</span>, where <span class="math inline">\(\Omega\)</span> is the set of truth values <span class="math inline">\(\{\top,\bot\} \cong \texttt{Bool}\)</span>. Some programming languages have a third term inhabiting the <span class="math inline">\(\texttt{Bool}\)</span> type, called <code>null</code>. How does this common idea change the fundamentals of interpreting formulae and subobjects?</p>
+    </div>
+  </div>
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>When programming in languages like Python, JavaScript or C++ it is usually frowned upon to write trivial expressions like:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>x : <span class="bu">bool</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (x <span class="op">==</span> <span class="va">True</span>):</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"== True is redudant here!"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>if</code>-statements only execute their body conditionally, based on the evaluation of their condition, if it is <span class="math inline">\(\top\)</span>, which in Python is written <code>True</code>. The <code>==</code> operator may be given the following signature <span class="math inline">\(\texttt{==}_A : A\times A\to\Omega\)</span>, where <span class="math inline">\(\Omega\)</span> is the set of truth values, i.e.&nbsp;in the topos <span class="math inline">\(\text{Set}\)</span> we have <span class="math inline">\(\Omega \cong \text{Sub}(1) \cong \{\emptyset,\{\ast\}\} \cong
+\{\bot,\top\}\)</span>, but crucially we end up with <code>True == True =&gt; True</code> and <code>False == True =&gt; False</code> making <code>. == True</code> redundant!</p>
+<p>Some languages like Dart however encourage the use of <code>== true</code>, because of null-safety. In Dart, all types are <em>null-safe</em> by default, meaning that they cannot be assigned the value <code>null</code>. We can extend a type <code>A</code> to be nullable by writing <code>A?</code>. As such, consider the following Dart code snippet:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode dart code-with-copy"><code class="sourceCode dart"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> main() <span class="op">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  print(<span class="cn">true</span> <span class="op">==</span> <span class="cn">true</span>);</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  print(<span class="cn">null</span> <span class="op">==</span> <span class="cn">true</span>);</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  print(<span class="cn">false</span> <span class="op">==</span> <span class="cn">true</span>);</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">bool</span><span class="op">?</span> a <span class="op">=</span> <span class="cn">null</span>;</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(a) <span class="op">{</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    print(<span class="st">"test"</span>);</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This will not run with <code>dart run &lt;filename.dart&gt;</code> and instead throw the error:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">➜</span> dart run test.dart</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">test.dart:6:6:</span> Error: A value of type <span class="st">'bool?'</span> can<span class="st">'t be assigned to a variable of type '</span>bool<span class="st">'.</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="st">  if(a) {</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="st">     ^</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We can however cast <code>bool?</code> to <code>bool</code> by writing <code>if(a == true)</code>, which treats <code>null</code> as <code>false</code>, or <code>if(a != false)</code>, which treats <code>null</code> as <code>true</code>! With <code>if(a == true)</code> we then get:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">➜</span> dart run test.dart</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">true</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">false</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">false</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This raises the question: most programming languages do not have null-safety, so the <code>bool</code> type indeed has terms <code>true</code>, <code>false</code> <em>and</em> <code>null</code>! This <code>bool</code> type should however intuitively be the subobject classifier <span class="math inline">\(\Omega\)</span>. So, this begs the question: what happens if we extend some topos <span class="math inline">\(\mathcal{E}\)</span>, say <span class="math inline">\(\text{Set}\)</span>, to a new topos <span class="math inline">\(\mathcal{E}'\)</span> such that the new subobject classifier <span class="math inline">\(\Omega'\)</span> of <span class="math inline">\(\mathcal{E}'\)</span> is given by <span class="math inline">\(\Omega' = \Omega \sqcup \text{null}\)</span>?</p>
+</section>
+<section id="initial-idea" class="level2">
+<h2 class="anchored" data-anchor-id="initial-idea">Initial idea</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Remember: what is a topos?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Remember, a topos is a category <span class="math inline">\(\mathcal{E}\)</span> such that</p>
+<ol type="1">
+<li><p>it has all <em>finite limits</em>. In particular a <em>terminal object</em> <span class="math inline">\(1\)</span>, i.e.&nbsp;an object such that every <span class="math inline">\(X\)</span> admits a unique morphism <span class="math inline">\(! : X \to 1\)</span>, and <em>pullbacks</em> (therefore also <em>equalizers</em> and <em>products</em>)</p></li>
+<li><p>it is <em>cartesian closed</em>, i.e.&nbsp;for all objects <span class="math inline">\(X, Y\)</span> there is an <em>exponential object</em> <span class="math inline">\(Y^X\)</span> together with a natural bijection (commonly known as <a href="https://ncatlab.org/nlab/show/currying"><em>currying</em> or <em>exponential transposition</em></a>) <span class="math display">\[
+\text{Hom}_{\mathcal{E}}(Z \times X, Y) \cong \text{Hom}_{\mathcal{E}}(Z, Y^X)
+\]</span></p></li>
+<li><p>it has a <em>subobject classifier</em>, i.e.&nbsp;an object <span class="math inline">\(\Omega\)</span> together with a morphism <span class="math inline">\(\top : 1 \to \Omega\)</span> such that for every monomorphism <span class="math inline">\(m : A \rightarrowtail X\)</span> there is a unique <em>characteristic morphism</em> <span class="math inline">\(\chi_A : X \to \Omega\)</span> making <span class="math display">\[
+\begin{CD}
+A @&gt;{m}&gt;&gt; X \\
+@V{!}VV @VV{\chi_A}V \\
+1 @&gt;&gt;{\top}&gt; \Omega
+\end{CD}
+\]</span> a pullback square.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<p>Indeed, not much changes. We still require that there exists a morphism <span class="math inline">\(\top : 1 \to \Omega'\)</span> such that the diagram <span class="math display">\[
+\begin{CD}
+A @&gt;{m}&gt;&gt; X \\
+@V{!}VV @VV{\chi_A}V \\
+1 @&gt;&gt;{\top}&gt; \Omega'
+\end{CD}
+\]</span> is a pullback square. We do need to require that this characteristic map is <em>unique</em>, which is not guaranteed, since currently we may postcompose it with <span class="math display">\[
+s : \Omega' \to \Omega', \quad
+\bot \mapsto \text{null}, \quad
+\text{null} \mapsto \bot, \quad
+\top \mapsto \top.
+\]</span> at least in <span class="math inline">\(\text{Set}\)</span>. One idea would be to require that no such morphism <span class="math inline">\(s\)</span> can exist. However, then the question still remains: how should we know (in the case of <span class="math inline">\(\text{Set}\)</span>) which elements of <span class="math inline">\(X\)</span> outside of <span class="math inline">\(A\)</span> are mapped to <span class="math inline">\(\text{null}\)</span> and which are mapped to <span class="math inline">\(\bot\)</span>?</p>
+<p>Well, let’s look at what we have so far: We have a morphism <span class="math inline">\(m : A \rightarrowtail X\)</span>, a morphism <span class="math inline">\(! : A \to 1\)</span>, a morphism <span class="math inline">\(\top : 1 \to \Omega'\)</span> and a morphism <span class="math inline">\(\chi_A : X \to \Omega'\)</span>. We need to require that the fiber of <span class="math inline">\(\chi_A\)</span> over <span class="math inline">\(\text{null}\)</span> is somehow uniquely determined. However, neither <span class="math inline">\(m\)</span> nor <span class="math inline">\(\top \circ !\)</span> can do this, as they do not tell us anything about the elements of <span class="math inline">\(X\)</span> outside of <span class="math inline">\(A\)</span>. To avoid this problem, we can encode <em>null</em> “elements” of every object <span class="math inline">\(X\)</span>, by also changing <span class="math inline">\(1\)</span> to <span class="math inline">\(1' = 1 \sqcup \text{null}\)</span>, which needs to be a terminal object in <span class="math inline">\(\mathcal{E}'\)</span>. Implicitly this means, we can consider the fiber of <span class="math inline">\(! : X \to 1'\)</span> over <span class="math inline">\(\text{null}\)</span> to be the set of <em>null elements</em> of <span class="math inline">\(X\)</span>, and <span class="math inline">\(\chi_A\)</span> must map exactly these to the null values of <span class="math inline">\(\Omega'\)</span>. We also need for <span class="math inline">\(m\)</span> to respect the null elements of <span class="math inline">\(A\)</span>, i.e.&nbsp;we require that <span class="math inline">\(m\)</span> maps the null elements of <span class="math inline">\(A\)</span> to the null elements of <span class="math inline">\(X\)</span>, as otherwise <span class="math inline">\(1'\)</span> would not be a terminal object in <span class="math inline">\(\mathcal{E}'\)</span>. This means, that each morphism <span class="math inline">\(f:A\to B\)</span> in <span class="math inline">\(\mathcal{E}'\)</span> must respect the null elements of <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>. One idea would be to reformulate this by stating that <span class="math inline">\(\mathcal{E}'\)</span> is the <a href="https://ncatlab.org/nlab/show/over+category">slice category</a> <span class="math inline">\(\mathcal{E}' = \mathcal{E}/(1\sqcup\text{null})\)</span>, <em>but</em> we will see why this does not work in a second.</p>
+<!-- One answer is that we need to require that each $m$ is partitioned by $\chi_A$ into -->
+<!-- three disjoint sets $A_\bot$, $A_\text{null}$ and $A_\top$ such that -->
+<!-- $$ -->
+<!-- \chi_X(A_\bot) = \bot, \quad \chi_X(A_\text{null}) = \text{null}, \quad \chi_X(A_\top) = \top. -->
+<!-- $$ -->
+<!-- We can do this, by requiring that each object $A$ must keep track of its _null -->
+<!-- elements_, i.e. we require that  -->
+<p>We now wish to investigate the subobjects a bit more. In <span class="math inline">\(\text{Set}\)</span>, we can consider them like this:</p>
+<div id="fig-subobject-pullback" class="quarto-float quarto-figure quarto-figure-center anchored" alt="X drawn as an ellipse above Y, joined by a cylinder onto the image f(X) in Y. U is a hatched region in Y, and its preimage f*U is a hatched region in X.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-subobject-pullback-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="subobject-pullback.svg" class="img-fluid figure-img" style="width:60.0%" alt="X drawn as an ellipse above Y, joined by a cylinder onto the image f(X) in Y. U is a hatched region in Y, and its preimage f*U is a hatched region in X.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-subobject-pullback-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The pullback <span class="math inline">\(f^*U = f^{-1}(U)\)</span> along <span class="math inline">\(f\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>where a subobject is indicated as a shaded region inside its supobject, and morphisms of supobjects <span class="math inline">\(f : X \to Y\)</span> induce morphisms on subobjects <span class="math inline">\(f^*U \to U\)</span>.</p>
+<p>However, we now have designated “null elements”. As previously our category had all finite limits, and by the <a href="https://ncatlab.org/nlab/show/fundamental+theorem+of+topos+theory">fundamental theorem of topos theory</a> the slice category is again a topos, meaning it has all finite limits again, we can now split an object <span class="math inline">\(X\)</span> into its null-object part <span class="math inline">\(X_\text{null}\)</span>, which is the fiber of <span class="math inline">\(\text{null}\)</span> under <span class="math inline">\(! : X \to 1'\)</span>, and the non-null-object part <span class="math inline">\(X_\text{not-null}\)</span>, which is the fiber of <span class="math inline">\(1\)</span> under <span class="math inline">\(!\)</span>. This yields <span class="math display">\[
+X \cong X_\text{null} \sqcup X_\text{not-null}.
+\]</span> as coproducts for topoi are also stable under pullbacks.</p>
+<p>We can therefore indicate the subobject of <span class="math inline">\(X\)</span> in <span class="math inline">\(\mathcal{E}\)</span> corresponding to <span class="math inline">\(X_\text{null}\)</span> by filling it with question marks, and the subobject of <span class="math inline">\(X\)</span> in <span class="math inline">\(\mathcal{E}\)</span> corresponding to <span class="math inline">\(X_\text{not-null}\)</span> by leaving it blank. This allows us to redraw the familiar subobject figure from before by adding a new region of question marks to the lower and upper blobs, which must be respected by <span class="math inline">\(f\)</span> <em>and</em> also must be respected by the inclusions <span class="math inline">\(U \to Y\)</span> and <span class="math inline">\(f^*U \to X\)</span>:</p>
+<div id="fig-subobject-pullback-null" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same figure with a region of question marks in Y that cuts through f(X) and U, and the corresponding region of question marks in X that cuts through f*U.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-subobject-pullback-null-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="subobject-pullback-null.svg" class="img-fluid figure-img" style="width:60.0%" alt="The same figure with a region of question marks in Y that cuts through f(X) and U, and the corresponding region of question marks in X that cuts through f*U.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-subobject-pullback-null-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The pullback <span class="math inline">\(f^*U\)</span> along <span class="math inline">\(f\)</span> in <span class="math inline">\(\mathcal{E}'\)</span>, with the null parts <span class="math inline">\(X_\text{null}\)</span> and <span class="math inline">\(Y_\text{null}\)</span> filled with question marks.
+</figcaption>
+</figure>
+</div>
+<p>Notice however that a subobject <span class="math inline">\(U \to Y\)</span> must now specify <em>4</em> different kinds of elements:</p>
+<ul>
+<li>those not in <span class="math inline">\(Y_\text{null}\)</span> and not in <span class="math inline">\(U\)</span>,</li>
+<li>those in <span class="math inline">\(Y_\text{null}\)</span> but also in <span class="math inline">\(U\)</span>,</li>
+<li>those in <span class="math inline">\(Y_\text{null}\)</span> and not in <span class="math inline">\(U\)</span>, and</li>
+<li>those not in <span class="math inline">\(Y_\text{null}\)</span> but in <span class="math inline">\(U\)</span>.</li>
+</ul>
+<p>This would require us to add a fourth truth value to <span class="math inline">\(\Omega'\)</span>: instead of a single <span class="math inline">\(\text{null}\)</span>, we need both <span class="math inline">\(\top_\text{null}\)</span> and <span class="math inline">\(\bot_\text{null}\)</span>, recording whether a null element lies in <span class="math inline">\(U\)</span> or not. Hence <span class="math display">\[
+\Omega' = \Omega \times 1' \cong \Omega \sqcup \Omega = \{\top, \bot, \top_\text{null}, \bot_\text{null}\},
+\]</span> where the last equality holds for <span class="math inline">\(\mathcal{E} = \text{Set}\)</span>. This is precisely the subobject classifier of the slice category <span class="math inline">\(\mathcal{E}/1'\)</span>.</p>
+</section>
+<section id="final-construction" class="level2">
+<h2 class="anchored" data-anchor-id="final-construction">Final construction</h2>
+<p>To stay true to our original goal however (meaning only one <code>null</code> value), we have two choices: either a subobject must always include <em>all</em> of the null values, or it must <em>not include any</em> of the null values. We will decide on the former, in which case we need to change the graphic to this:</p>
+<div id="fig-subobject-pullback-all-null" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same figure, but now the hatched region U covers the whole question mark region of Y, and the hatched region f*U covers the whole question mark region of X.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-subobject-pullback-all-null-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="subobject-pullback-all-null.svg" class="img-fluid figure-img" style="width:60.0%" alt="The same figure, but now the hatched region U covers the whole question mark region of Y, and the hatched region f*U covers the whole question mark region of X.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-subobject-pullback-all-null-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The pullback <span class="math inline">\(f^*U\)</span> along <span class="math inline">\(f\)</span>, where <span class="math inline">\(U\)</span> includes all of <span class="math inline">\(Y_\text{null}\)</span>, and hence <span class="math inline">\(f^*U\)</span> includes all of <span class="math inline">\(X_\text{null}\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>The other option, which is to always exclude null values from subobjects, would then look like this:</p>
+<div id="fig-subobject-pullback-no-null" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same figure, but now the hatched region U stops at the question mark region of Y, and the hatched region f*U stops at the question mark region of X.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-subobject-pullback-no-null-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="subobject-pullback-no-null.svg" class="img-fluid figure-img" style="width:60.0%" alt="The same figure, but now the hatched region U stops at the question mark region of Y, and the hatched region f*U stops at the question mark region of X.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-subobject-pullback-no-null-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: The pullback <span class="math inline">\(f^*U\)</span> along <span class="math inline">\(f\)</span>, where <span class="math inline">\(U\)</span> includes nothing of <span class="math inline">\(Y_\text{null}\)</span>, and hence <span class="math inline">\(f^*U\)</span> includes nothing of <span class="math inline">\(X_\text{null}\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>Dart decided not to pick either of these options, and each time null values must be reduced to booleans for <code>if</code>-statements. Other languages like JavaScript however treat null values as <em>falsy</em>, meaning that they pick the second option, as seen in <a href="#fig-subobject-pullback-no-null" class="quarto-xref">Figure&nbsp;4</a>.</p>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>As we have seen, we can add <em>null</em> to a topos. In <span class="math inline">\(\text{Set}\)</span> this means that for an element <span class="math inline">\(y : Y\)</span>, a formula <span class="math inline">\(\phi(y)\)</span> can either be <em>true</em>, <em>false</em> or <em>null</em>, where it is <em>null</em> exactly if <span class="math inline">\(y\)</span> is a null element. By extension we can consider <span class="math display">\[
+U = \{y : Y \mid \phi(y)\},
+\]</span> where <span class="math inline">\(\phi\)</span> can be considered under the Mitchell–Bénabou language as a morphism <span class="math inline">\(\phi : Y \to \Omega'\)</span>. We can then choose if <span class="math inline">\(U\)</span> should contain <em>all</em> of the null values, i.e.&nbsp;<span class="math inline">\(U = \phi^{-1}(\{\top, \text{null}\})\)</span>, or <em>none</em> of the null values, i.e.&nbsp;<span class="math inline">\(U = \phi^{-1}(\{\top\})\)</span>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/happel\.ai\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../../impressum.html">
+<p>Impressum</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../datenschutz.html">
+<p>Datenschutz</p>
+</a>
+  </li>  
+</ul>
+    <div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

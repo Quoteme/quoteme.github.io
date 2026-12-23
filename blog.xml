@@ -10,7 +10,229 @@
 <atom:link href="https://happel.ai/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Luca Happel&#39;s blog on mathematics (algebra, algebraic geometry, topology, type theory, category theory), programming, IT security and AI.</description>
 <generator>quarto-1.9.37</generator>
-<lastBuildDate>Sun, 20 Dec 2026 23:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 21 Dec 2026 23:00:00 GMT</lastBuildDate>
+<item>
+  <title>Subobjects and null</title>
+  <dc:creator>Luca Leon Happel</dc:creator>
+  <link>https://happel.ai/posts/dart-topos/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>When programming in languages like Python, JavaScript or C++ it is usually frowned upon to write trivial expressions like:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1">x : <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">bool</span></span>
+<span id="cb1-2"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> (x <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">True</span>):</span>
+<span id="cb1-3">    <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">print</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"== True is redudant here!"</span>)</span></code></pre></div></div>
+<p><code>if</code>-statements only execute their body conditionally, based on the evaluation of their condition, if it is <img src="https://latex.codecogs.com/png.latex?%5Ctop">, which in Python is written <code>True</code>. The <code>==</code> operator may be given the following signature <img src="https://latex.codecogs.com/png.latex?%5Ctexttt%7B==%7D_A%20:%20A%5Ctimes%20A%5Cto%5COmega">, where <img src="https://latex.codecogs.com/png.latex?%5COmega"> is the set of truth values, i.e.&nbsp;in the topos <img src="https://latex.codecogs.com/png.latex?%5Ctext%7BSet%7D"> we have <img src="https://latex.codecogs.com/png.latex?%5COmega%20%5Ccong%20%5Ctext%7BSub%7D(1)%20%5Ccong%20%5C%7B%5Cemptyset,%5C%7B%5Cast%5C%7D%5C%7D%20%5Ccong%0A%5C%7B%5Cbot,%5Ctop%5C%7D">, but crucially we end up with <code>True == True =&gt; True</code> and <code>False == True =&gt; False</code> making <code>. == True</code> redundant!</p>
+<p>Some languages like Dart however encourage the use of <code>== true</code>, because of null-safety. In Dart, all types are <em>null-safe</em> by default, meaning that they cannot be assigned the value <code>null</code>. We can extend a type <code>A</code> to be nullable by writing <code>A?</code>. As such, consider the following Dart code snippet:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode dart code-with-copy"><code class="sourceCode dart"><span id="cb2-1"><span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">void</span> main() <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">{</span></span>
+<span id="cb2-2">  print(<span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">true</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">true</span>);</span>
+<span id="cb2-3">  print(<span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">null</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">true</span>);</span>
+<span id="cb2-4">  print(<span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">false</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">true</span>);</span>
+<span id="cb2-5">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">bool</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">?</span> a <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">null</span>;</span>
+<span id="cb2-6">  <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span>(a) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">{</span></span>
+<span id="cb2-7">    print(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"test"</span>);</span>
+<span id="cb2-8">  <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">}</span></span>
+<span id="cb2-9"><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">}</span></span></code></pre></div></div>
+<p>This will not run with <code>dart run &lt;filename.dart&gt;</code> and instead throw the error:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">➜</span> dart run test.dart</span>
+<span id="cb3-2"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">test.dart:6:6:</span> Error: A value of type <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'bool?'</span> can<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'t be assigned to a variable of type '</span>bool<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'.</span></span>
+<span id="cb3-3"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">  if(a) {</span></span>
+<span id="cb3-4"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">     ^</span></span></code></pre></div></div>
+<p>We can however cast <code>bool?</code> to <code>bool</code> by writing <code>if(a == true)</code>, which treats <code>null</code> as <code>false</code>, or <code>if(a != false)</code>, which treats <code>null</code> as <code>true</code>! With <code>if(a == true)</code> we then get:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">➜</span> dart run test.dart</span>
+<span id="cb4-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">true</span></span>
+<span id="cb4-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">false</span></span>
+<span id="cb4-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">false</span></span></code></pre></div></div>
+<p>This raises the question: most programming languages do not have null-safety, so the <code>bool</code> type indeed has terms <code>true</code>, <code>false</code> <em>and</em> <code>null</code>! This <code>bool</code> type should however intuitively be the subobject classifier <img src="https://latex.codecogs.com/png.latex?%5COmega">. So, this begs the question: what happens if we extend some topos <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BE%7D">, say <img src="https://latex.codecogs.com/png.latex?%5Ctext%7BSet%7D">, to a new topos <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BE%7D'"> such that the new subobject classifier <img src="https://latex.codecogs.com/png.latex?%5COmega'"> of <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BE%7D'"> is given by <img src="https://latex.codecogs.com/png.latex?%5COmega'%20=%20%5COmega%20%5Csqcup%20%5Ctext%7Bnull%7D">?</p>
+</section>
+<section id="initial-idea" class="level2">
+<h2 class="anchored" data-anchor-id="initial-idea">Initial idea</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Remember: what is a topos?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Remember, a topos is a category <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BE%7D"> such that</p>
+<ol type="1">
+<li><p>it has all <em>finite limits</em>. In particular a <em>terminal object</em> <img src="https://latex.codecogs.com/png.latex?1">, i.e.&nbsp;an object such that every <img src="https://latex.codecogs.com/png.latex?X"> admits a unique morphism <img src="https://latex.codecogs.com/png.latex?!%20:%20X%20%5Cto%201">, and <em>pullbacks</em> (therefore also <em>equalizers</em> and <em>products</em>)</p></li>
+<li><p>it is <em>cartesian closed</em>, i.e.&nbsp;for all objects <img src="https://latex.codecogs.com/png.latex?X,%20Y"> there is an <em>exponential object</em> <img src="https://latex.codecogs.com/png.latex?Y%5EX"> together with a natural bijection (commonly known as <a href="https://ncatlab.org/nlab/show/currying"><em>currying</em> or <em>exponential transposition</em></a>) <img src="https://latex.codecogs.com/png.latex?%0A%5Ctext%7BHom%7D_%7B%5Cmathcal%7BE%7D%7D(Z%20%5Ctimes%20X,%20Y)%20%5Ccong%20%5Ctext%7BHom%7D_%7B%5Cmathcal%7BE%7D%7D(Z,%20Y%5EX)%0A"></p></li>
+<li><p>it has a <em>subobject classifier</em>, i.e.&nbsp;an object <img src="https://latex.codecogs.com/png.latex?%5COmega"> together with a morphism <img src="https://latex.codecogs.com/png.latex?%5Ctop%20:%201%20%5Cto%20%5COmega"> such that for every monomorphism <img src="https://latex.codecogs.com/png.latex?m%20:%20A%20%5Crightarrowtail%20X"> there is a unique <em>characteristic morphism</em> <img src="https://latex.codecogs.com/png.latex?%5Cchi_A%20:%20X%20%5Cto%20%5COmega"> making <img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7BCD%7D%0AA%20@%3E%7Bm%7D%3E%3E%20X%20%5C%5C%0A@V%7B!%7DVV%20@VV%7B%5Cchi_A%7DV%20%5C%5C%0A1%20@%3E%3E%7B%5Ctop%7D%3E%20%5COmega%0A%5Cend%7BCD%7D%0A"> a pullback square.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<p>Indeed, not much changes. We still require that there exists a morphism <img src="https://latex.codecogs.com/png.latex?%5Ctop%20:%201%20%5Cto%20%5COmega'"> such that the diagram <img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7BCD%7D%0AA%20@%3E%7Bm%7D%3E%3E%20X%20%5C%5C%0A@V%7B!%7DVV%20@VV%7B%5Cchi_A%7DV%20%5C%5C%0A1%20@%3E%3E%7B%5Ctop%7D%3E%20%5COmega'%0A%5Cend%7BCD%7D%0A"> is a pullback square. We do need to require that this characteristic map is <em>unique</em>, which is not guaranteed, since currently we may postcompose it with <img src="https://latex.codecogs.com/png.latex?%0As%20:%20%5COmega'%20%5Cto%20%5COmega',%20%5Cquad%0A%5Cbot%20%5Cmapsto%20%5Ctext%7Bnull%7D,%20%5Cquad%0A%5Ctext%7Bnull%7D%20%5Cmapsto%20%5Cbot,%20%5Cquad%0A%5Ctop%20%5Cmapsto%20%5Ctop.%0A"> at least in <img src="https://latex.codecogs.com/png.latex?%5Ctext%7BSet%7D">. One idea would be to require that no such morphism <img src="https://latex.codecogs.com/png.latex?s"> can exist. However, then the question still remains: how should we know (in the case of <img src="https://latex.codecogs.com/png.latex?%5Ctext%7BSet%7D">) which elements of <img src="https://latex.codecogs.com/png.latex?X"> outside of <img src="https://latex.codecogs.com/png.latex?A"> are mapped to <img src="https://latex.codecogs.com/png.latex?%5Ctext%7Bnull%7D"> and which are mapped to <img src="https://latex.codecogs.com/png.latex?%5Cbot">?</p>
+<p>Well, let’s look at what we have so far: We have a morphism <img src="https://latex.codecogs.com/png.latex?m%20:%20A%20%5Crightarrowtail%20X">, a morphism <img src="https://latex.codecogs.com/png.latex?!%20:%20A%20%5Cto%201">, a morphism <img src="https://latex.codecogs.com/png.latex?%5Ctop%20:%201%20%5Cto%20%5COmega'"> and a morphism <img src="https://latex.codecogs.com/png.latex?%5Cchi_A%20:%20X%20%5Cto%20%5COmega'">. We need to require that the fiber of <img src="https://latex.codecogs.com/png.latex?%5Cchi_A"> over <img src="https://latex.codecogs.com/png.latex?%5Ctext%7Bnull%7D"> is somehow uniquely determined. However, neither <img src="https://latex.codecogs.com/png.latex?m"> nor <img src="https://latex.codecogs.com/png.latex?%5Ctop%20%5Ccirc%20!"> can do this, as they do not tell us anything about the elements of <img src="https://latex.codecogs.com/png.latex?X"> outside of <img src="https://latex.codecogs.com/png.latex?A">. To avoid this problem, we can encode <em>null</em> “elements” of every object <img src="https://latex.codecogs.com/png.latex?X">, by also changing <img src="https://latex.codecogs.com/png.latex?1"> to <img src="https://latex.codecogs.com/png.latex?1'%20=%201%20%5Csqcup%20%5Ctext%7Bnull%7D">, which needs to be a terminal object in <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BE%7D'">. Implicitly this means, we can consider the fiber of <img src="https://latex.codecogs.com/png.latex?!%20:%20X%20%5Cto%201'"> over <img src="https://latex.codecogs.com/png.latex?%5Ctext%7Bnull%7D"> to be the set of <em>null elements</em> of <img src="https://latex.codecogs.com/png.latex?X">, and <img src="https://latex.codecogs.com/png.latex?%5Cchi_A"> must map exactly these to the null values of <img src="https://latex.codecogs.com/png.latex?%5COmega'">. We also need for <img src="https://latex.codecogs.com/png.latex?m"> to respect the null elements of <img src="https://latex.codecogs.com/png.latex?A">, i.e.&nbsp;we require that <img src="https://latex.codecogs.com/png.latex?m"> maps the null elements of <img src="https://latex.codecogs.com/png.latex?A"> to the null elements of <img src="https://latex.codecogs.com/png.latex?X">, as otherwise <img src="https://latex.codecogs.com/png.latex?1'"> would not be a terminal object in <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BE%7D'">. This means, that each morphism <img src="https://latex.codecogs.com/png.latex?f:A%5Cto%20B"> in <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BE%7D'"> must respect the null elements of <img src="https://latex.codecogs.com/png.latex?A"> and <img src="https://latex.codecogs.com/png.latex?B">. One idea would be to reformulate this by stating that <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BE%7D'"> is the <a href="https://ncatlab.org/nlab/show/over+category">slice category</a> <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BE%7D'%20=%20%5Cmathcal%7BE%7D/(1%5Csqcup%5Ctext%7Bnull%7D)">, <em>but</em> we will see why this does not work in a second.</p>
+<!-- One answer is that we need to require that each $m$ is partitioned by $\chi_A$ into -->
+<!-- three disjoint sets $A_\bot$, $A_\text{null}$ and $A_\top$ such that -->
+<!-- $$ -->
+<!-- \chi_X(A_\bot) = \bot, \quad \chi_X(A_\text{null}) = \text{null}, \quad \chi_X(A_\top) = \top. -->
+<!-- $$ -->
+<!-- We can do this, by requiring that each object $A$ must keep track of its _null -->
+<!-- elements_, i.e. we require that  -->
+<p>We now wish to investigate the subobjects a bit more. In <img src="https://latex.codecogs.com/png.latex?%5Ctext%7BSet%7D">, we can consider them like this:</p>
+<div id="fig-subobject-pullback" class="quarto-float quarto-figure quarto-figure-center anchored" alt="X drawn as an ellipse above Y, joined by a cylinder onto the image f(X) in Y. U is a hatched region in Y, and its preimage f*U is a hatched region in X.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-subobject-pullback-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://happel.ai/posts/dart-topos/subobject-pullback.svg" class="img-fluid figure-img" style="width:60.0%" alt="X drawn as an ellipse above Y, joined by a cylinder onto the image f(X) in Y. U is a hatched region in Y, and its preimage f*U is a hatched region in X.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-subobject-pullback-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The pullback <img src="https://latex.codecogs.com/png.latex?f%5E*U%20=%20f%5E%7B-1%7D(U)"> along <img src="https://latex.codecogs.com/png.latex?f">.
+</figcaption>
+</figure>
+</div>
+<p>where a subobject is indicated as a shaded region inside its supobject, and morphisms of supobjects <img src="https://latex.codecogs.com/png.latex?f%20:%20X%20%5Cto%20Y"> induce morphisms on subobjects <img src="https://latex.codecogs.com/png.latex?f%5E*U%20%5Cto%20U">.</p>
+<p>However, we now have designated “null elements”. As previously our category had all finite limits, and by the <a href="https://ncatlab.org/nlab/show/fundamental+theorem+of+topos+theory">fundamental theorem of topos theory</a> the slice category is again a topos, meaning it has all finite limits again, we can now split an object <img src="https://latex.codecogs.com/png.latex?X"> into its null-object part <img src="https://latex.codecogs.com/png.latex?X_%5Ctext%7Bnull%7D">, which is the fiber of <img src="https://latex.codecogs.com/png.latex?%5Ctext%7Bnull%7D"> under <img src="https://latex.codecogs.com/png.latex?!%20:%20X%20%5Cto%201'">, and the non-null-object part <img src="https://latex.codecogs.com/png.latex?X_%5Ctext%7Bnot-null%7D">, which is the fiber of <img src="https://latex.codecogs.com/png.latex?1"> under <img src="https://latex.codecogs.com/png.latex?!">. This yields <img src="https://latex.codecogs.com/png.latex?%0AX%20%5Ccong%20X_%5Ctext%7Bnull%7D%20%5Csqcup%20X_%5Ctext%7Bnot-null%7D.%0A"> as coproducts for topoi are also stable under pullbacks.</p>
+<p>We can therefore indicate the subobject of <img src="https://latex.codecogs.com/png.latex?X"> in <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BE%7D"> corresponding to <img src="https://latex.codecogs.com/png.latex?X_%5Ctext%7Bnull%7D"> by filling it with question marks, and the subobject of <img src="https://latex.codecogs.com/png.latex?X"> in <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BE%7D"> corresponding to <img src="https://latex.codecogs.com/png.latex?X_%5Ctext%7Bnot-null%7D"> by leaving it blank. This allows us to redraw the familiar subobject figure from before by adding a new region of question marks to the lower and upper blobs, which must be respected by <img src="https://latex.codecogs.com/png.latex?f"> <em>and</em> also must be respected by the inclusions <img src="https://latex.codecogs.com/png.latex?U%20%5Cto%20Y"> and <img src="https://latex.codecogs.com/png.latex?f%5E*U%20%5Cto%20X">:</p>
+<div id="fig-subobject-pullback-null" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same figure with a region of question marks in Y that cuts through f(X) and U, and the corresponding region of question marks in X that cuts through f*U.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-subobject-pullback-null-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://happel.ai/posts/dart-topos/subobject-pullback-null.svg" class="img-fluid figure-img" style="width:60.0%" alt="The same figure with a region of question marks in Y that cuts through f(X) and U, and the corresponding region of question marks in X that cuts through f*U.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-subobject-pullback-null-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The pullback <img src="https://latex.codecogs.com/png.latex?f%5E*U"> along <img src="https://latex.codecogs.com/png.latex?f"> in <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BE%7D'">, with the null parts <img src="https://latex.codecogs.com/png.latex?X_%5Ctext%7Bnull%7D"> and <img src="https://latex.codecogs.com/png.latex?Y_%5Ctext%7Bnull%7D"> filled with question marks.
+</figcaption>
+</figure>
+</div>
+<p>Notice however that a subobject <img src="https://latex.codecogs.com/png.latex?U%20%5Cto%20Y"> must now specify <em>4</em> different kinds of elements:</p>
+<ul>
+<li>those not in <img src="https://latex.codecogs.com/png.latex?Y_%5Ctext%7Bnull%7D"> and not in <img src="https://latex.codecogs.com/png.latex?U">,</li>
+<li>those in <img src="https://latex.codecogs.com/png.latex?Y_%5Ctext%7Bnull%7D"> but also in <img src="https://latex.codecogs.com/png.latex?U">,</li>
+<li>those in <img src="https://latex.codecogs.com/png.latex?Y_%5Ctext%7Bnull%7D"> and not in <img src="https://latex.codecogs.com/png.latex?U">, and</li>
+<li>those not in <img src="https://latex.codecogs.com/png.latex?Y_%5Ctext%7Bnull%7D"> but in <img src="https://latex.codecogs.com/png.latex?U">.</li>
+</ul>
+<p>This would require us to add a fourth truth value to <img src="https://latex.codecogs.com/png.latex?%5COmega'">: instead of a single <img src="https://latex.codecogs.com/png.latex?%5Ctext%7Bnull%7D">, we need both <img src="https://latex.codecogs.com/png.latex?%5Ctop_%5Ctext%7Bnull%7D"> and <img src="https://latex.codecogs.com/png.latex?%5Cbot_%5Ctext%7Bnull%7D">, recording whether a null element lies in <img src="https://latex.codecogs.com/png.latex?U"> or not. Hence <img src="https://latex.codecogs.com/png.latex?%0A%5COmega'%20=%20%5COmega%20%5Ctimes%201'%20%5Ccong%20%5COmega%20%5Csqcup%20%5COmega%20=%20%5C%7B%5Ctop,%20%5Cbot,%20%5Ctop_%5Ctext%7Bnull%7D,%20%5Cbot_%5Ctext%7Bnull%7D%5C%7D,%0A"> where the last equality holds for <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BE%7D%20=%20%5Ctext%7BSet%7D">. This is precisely the subobject classifier of the slice category <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BE%7D/1'">.</p>
+</section>
+<section id="final-construction" class="level2">
+<h2 class="anchored" data-anchor-id="final-construction">Final construction</h2>
+<p>To stay true to our original goal however (meaning only one <code>null</code> value), we have two choices: either a subobject must always include <em>all</em> of the null values, or it must <em>not include any</em> of the null values. We will decide on the former, in which case we need to change the graphic to this:</p>
+<div id="fig-subobject-pullback-all-null" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same figure, but now the hatched region U covers the whole question mark region of Y, and the hatched region f*U covers the whole question mark region of X.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-subobject-pullback-all-null-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://happel.ai/posts/dart-topos/subobject-pullback-all-null.svg" class="img-fluid figure-img" style="width:60.0%" alt="The same figure, but now the hatched region U covers the whole question mark region of Y, and the hatched region f*U covers the whole question mark region of X.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-subobject-pullback-all-null-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The pullback <img src="https://latex.codecogs.com/png.latex?f%5E*U"> along <img src="https://latex.codecogs.com/png.latex?f">, where <img src="https://latex.codecogs.com/png.latex?U"> includes all of <img src="https://latex.codecogs.com/png.latex?Y_%5Ctext%7Bnull%7D">, and hence <img src="https://latex.codecogs.com/png.latex?f%5E*U"> includes all of <img src="https://latex.codecogs.com/png.latex?X_%5Ctext%7Bnull%7D">.
+</figcaption>
+</figure>
+</div>
+<p>The other option, which is to always exclude null values from subobjects, would then look like this:</p>
+<div id="fig-subobject-pullback-no-null" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same figure, but now the hatched region U stops at the question mark region of Y, and the hatched region f*U stops at the question mark region of X.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-subobject-pullback-no-null-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://happel.ai/posts/dart-topos/subobject-pullback-no-null.svg" class="img-fluid figure-img" style="width:60.0%" alt="The same figure, but now the hatched region U stops at the question mark region of Y, and the hatched region f*U stops at the question mark region of X.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-subobject-pullback-no-null-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: The pullback <img src="https://latex.codecogs.com/png.latex?f%5E*U"> along <img src="https://latex.codecogs.com/png.latex?f">, where <img src="https://latex.codecogs.com/png.latex?U"> includes nothing of <img src="https://latex.codecogs.com/png.latex?Y_%5Ctext%7Bnull%7D">, and hence <img src="https://latex.codecogs.com/png.latex?f%5E*U"> includes nothing of <img src="https://latex.codecogs.com/png.latex?X_%5Ctext%7Bnull%7D">.
+</figcaption>
+</figure>
+</div>
+<p>Dart decided not to pick either of these options, and each time null values must be reduced to booleans for <code>if</code>-statements. Other languages like JavaScript however treat null values as <em>falsy</em>, meaning that they pick the second option, as seen in Figure&nbsp;4.</p>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>As we have seen, we can add <em>null</em> to a topos. In <img src="https://latex.codecogs.com/png.latex?%5Ctext%7BSet%7D"> this means that for an element <img src="https://latex.codecogs.com/png.latex?y%20:%20Y">, a formula <img src="https://latex.codecogs.com/png.latex?%5Cphi(y)"> can either be <em>true</em>, <em>false</em> or <em>null</em>, where it is <em>null</em> exactly if <img src="https://latex.codecogs.com/png.latex?y"> is a null element. By extension we can consider <img src="https://latex.codecogs.com/png.latex?%0AU%20=%20%5C%7By%20:%20Y%20%5Cmid%20%5Cphi(y)%5C%7D,%0A"> where <img src="https://latex.codecogs.com/png.latex?%5Cphi"> can be considered under the Mitchell–Bénabou language as a morphism <img src="https://latex.codecogs.com/png.latex?%5Cphi%20:%20Y%20%5Cto%20%5COmega'">. We can then choose if <img src="https://latex.codecogs.com/png.latex?U"> should contain <em>all</em> of the null values, i.e.&nbsp;<img src="https://latex.codecogs.com/png.latex?U%20=%20%5Cphi%5E%7B-1%7D(%5C%7B%5Ctop,%20%5Ctext%7Bnull%7D%5C%7D)">, or <em>none</em> of the null values, i.e.&nbsp;<img src="https://latex.codecogs.com/png.latex?U%20=%20%5Cphi%5E%7B-1%7D(%5C%7B%5Ctop%5C%7D)">.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>type theory</category>
+  <category>programming</category>
+  <category>topos theory</category>
+  <guid>https://happel.ai/posts/dart-topos/</guid>
+  <pubDate>Mon, 21 Dec 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://happel.ai/posts/dart-topos/thumbnail.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
 <item>
   <title>Anthropic’s Rattle and My Second Bachelor’s Thesis</title>
   <dc:creator>Luca Leon Happel</dc:creator>
@@ -14854,36 +15076,6 @@ if (outputEl) {{
   <guid>https://happel.ai/posts/solving_elliptic_pde/</guid>
   <pubDate>Thu, 30 Oct 2025 23:00:00 GMT</pubDate>
   <media:content url="https://happel.ai/posts/solving_elliptic_pde/assets/laplacian.png" medium="image" type="image/png" height="131" width="144"/>
-</item>
-<item>
-  <title>Corne + 2 PSP joysticks/dual trackpoint (Rust/RMK)</title>
-  <dc:creator>Luca Leon Happel</dc:creator>
-  <link>https://happel.ai/posts/corne-psp/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<p>I wanted to have a ThinkPad like experience with my first ergo keyboard, because I really liked the trackpoint. I got these PSP joysticks for really cheap and they work even better than a trackpoint. Because I couldn’t get zmk or qmk to work correctly with this custom design, I just wrote the Rust code myself using RMK (this allows me to use the keyboard both in wired and wireless mode without any compromises and both joysticks work fine).</p>
-<p>I used a 3d print design I found online and extruded it upwards to fit two 2000mAh lithium ion batteries (this made the keyboard kinda chunky).</p>
-<p>Code: <a href="https://github.com/Quoteme/corne-rmk">https://github.com/Quoteme/corne-rmk</a> (maybe check out the “joystick” branch, not main, because I still work on them)</p>
-<p>Reddit post: <a href="https://www.reddit.com/r/ErgoMechKeyboards/comments/1otcfzr/corne_2_psp_joysticksdual_trackpoint_rustrmk/">https://www.reddit.com/r/ErgoMechKeyboards/comments/1otcfzr/corne_2_psp_joysticksdual_trackpoint_rustrmk/</a></p>
-
-
-
- ]]></description>
-  <category>computer science</category>
-  <category>compilers</category>
-  <category>hardware</category>
-  <category>esp32</category>
-  <category>keyboard</category>
-  <category>rust</category>
-  <category>English</category>
-  <guid>https://happel.ai/posts/corne-psp/</guid>
-  <pubDate>Wed, 29 Oct 2025 23:00:00 GMT</pubDate>
-  <media:content url="https://happel.ai/posts/corne-psp/thumbnail.jpeg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
