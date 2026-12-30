@@ -11347,7 +11347,15 @@ This also explains why the main part is so short.
 </div>
 </div>
 </div>
-</div></li>
+</div>
+<p>Notice that in fact the Fields medalist Peter Scholze, whom Kammeyer and I have met previously at “Geometry at Infinity” in Bonn 2024, also reminisces in physics from time to time, for example in <a href="https://people.mpim-bonn.mpg.de/scholze/Jugendtraum.pdf">“Shtukas over <img src="https://latex.codecogs.com/png.latex?%5Ctext%7BSpec%7D(%5Cmathbb%7BZ%7D)">: Ein Jugendtraum”</a>:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="./assets/scholze-jugendtraum.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Footnotes from Peter Scholze, “Shtukas over \text{Spec}(\mathbb{Z}): Ein Jugendtraum”"><img src="https://happel.ai/posts/masterarbeit/assets/scholze-jugendtraum.png" class="img-fluid figure-img" alt="Footnotes from Peter Scholze, “Shtukas over \text{Spec}(\mathbb{Z}): Ein Jugendtraum”"></a></p>
+<figcaption>Footnotes from Peter Scholze, “Shtukas over <img src="https://latex.codecogs.com/png.latex?%5Ctext%7BSpec%7D(%5Cmathbb%7BZ%7D)">: Ein Jugendtraum”</figcaption>
+</figure>
+</div>
+<p>So while I understand the criticism regarding length and scope, I still think that adding some physical intuition regarding the Reidemeister torsion over <img src="https://latex.codecogs.com/png.latex?S%5E1"> was worthwhile.</p></li>
 <li><p>Fair enough, I used <img src="https://latex.codecogs.com/png.latex?%5Clll"> and <img src="https://latex.codecogs.com/png.latex?%5Cggg"> instead of <img src="https://latex.codecogs.com/png.latex?%5Clambda"> and <img src="https://latex.codecogs.com/png.latex?%5Crho"> for the left and right regular representation. I still think regarding currying that this was the right choice. It also more closely aligns with how group actions are usually denoted as <img src="https://latex.codecogs.com/png.latex?a%20%5Ctriangleright%20x"> for <img src="https://latex.codecogs.com/png.latex?a%20%5Cin%20G"> and <img src="https://latex.codecogs.com/png.latex?x%20%5Cin%20X"> with <img src="https://latex.codecogs.com/png.latex?G%20%5Ccurvearrowright%20X">.</p>
 <div class="quarto-layout-panel" data-layout-ncol="3">
 <div class="quarto-layout-row">
