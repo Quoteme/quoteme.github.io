@@ -119,6 +119,17 @@ Here is what I learned from it:
    ::: {layout-ncol=3}
    ![A short except from the passage about physical interpretations](../../assets/assets/electro-magnetism.png)
    :::
+
+   Notice that in fact the Fields medalist Peter Scholze, whom Kammeyer and I
+   have met previously at "Geometry at Infinity" in Bonn 2024, also reminisces
+   in physics from time to time, for example in
+   ["Shtukas over $\text{Spec}(\mathbb{Z})$: Ein Jugendtraum"](https://people.mpim-bonn.mpg.de/scholze/Jugendtraum.pdf):
+
+   ![Footnotes from Peter Scholze, "Shtukas over $\text{Spec}(\mathbb{Z})$: Ein Jugendtraum"](./assets/scholze-jugendtraum.png){.lightbox}
+
+   So while I understand the criticism regarding length and scope, I still think
+   that adding some physical intuition regarding the Reidemeister torsion over
+   $S^1$ was worthwhile.
    
 3. Fair enough, I used $\lll$ and $\ggg$ instead of $\lambda$ and $\rho$ for
    the left and right regular representation. I still think regarding currying that
